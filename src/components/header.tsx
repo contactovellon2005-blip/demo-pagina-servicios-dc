@@ -69,7 +69,7 @@ export function Header() {
             </Sheet>
           </div>
            <Link href="/" className="flex items-center space-x-2 md:hidden">
-            <Logo className="h-6 w-6 text-primary" />
+            <Logo className="h-8 w-8 text-primary" />
             <span className="font-bold font-headline">
               SIDG
             </span>

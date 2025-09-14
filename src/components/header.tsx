@@ -20,7 +20,7 @@ export function Header() {
       <div className="container flex h-14 items-center">
         <div className="mr-4 hidden md:flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <Logo className="h-6 w-6 text-primary" />
+            <Logo className="h-8 w-8 text-primary" />
             <span className="hidden font-bold sm:inline-block font-headline">
               SERVICIOS INDUSTRIALES DC
             </span>
@@ -48,7 +48,7 @@ export function Header() {
               </SheetTrigger>
               <SheetContent side="left" className="pr-0">
                 <Link href="/" className="mr-6 flex items-center space-x-2">
-                  <Logo className="h-6 w-6 text-primary" />
+                  <Logo className="h-8 w-8 text-primary" />
                   <span className="font-bold font-headline">
                     SERVICIOS INDUSTRIALES DC
                   </span>

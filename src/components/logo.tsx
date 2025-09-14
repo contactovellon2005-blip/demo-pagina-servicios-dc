@@ -1,14 +1,14 @@
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 100 100"
-      className={cn("fill-current", className)}
-    >
-        <path d="M20,15 C14.477,15 10,19.477,10,25 L10,75 C10,80.523,14.477,85,20,85 L50,85 C55.523,85 60,80.523 60,75 L60,25 C60,19.477,55.523,15,50,15 L20,15 Z M25,30 L45,30 L45,70 L25,70 L25,30 Z" />
-        <path d="M70,15 C64.477,15 60,19.477 60,25 L60,75 C60,80.523,64.477,85,70,85 L80,85 C85.523,85 90,80.523 90,75 L90,25 C90,19.477,85.523,15,80,15 L70,15 Z M70,30 L80,30 C82.761,30 85,32.239,85,35 L85,65 C85,67.761,82.761,70,80,70 L70,70 L70,30 Z" />
-    </svg>
+    <Image
+      src="https://i.imgur.com/gC5PSfD.png"
+      alt="Logo de SERVICIOS INDUSTRIALES DC"
+      width={40}
+      height={40}
+      className={cn("h-auto w-auto", className)}
+    />
   );
 }

@@ -26,6 +26,17 @@ export function Footer() {
               <Mail className="h-5 w-5 text-primary flex-shrink-0" />
               <p className="text-sm text-muted-foreground">ventas@corporacion-dc.com</p>
             </div>
+             <div className="flex items-center gap-4 mt-8">
+              <Link href="#" aria-label="Facebook" className="text-muted-foreground hover:text-primary transition-colors">
+                <Facebook className="h-6 w-6" />
+              </Link>
+              <Link href="#" aria-label="LinkedIn" className="text-muted-foreground hover:text-primary transition-colors">
+                <Linkedin className="h-6 w-6" />
+              </Link>
+              <Link href="#" aria-label="YouTube" className="text-muted-foreground hover:text-primary transition-colors">
+                <Youtube className="h-6 w-6" />
+              </Link>
+            </div>
           </div>
           
           <div className="space-y-3">
@@ -44,30 +55,13 @@ export function Footer() {
           </div>
 
           <div className="space-y-3 md:col-span-2">
-            <h4 className="font-semibold font-headline text-lg">Ubicación</h4>
-            <div className="aspect-video overflow-hidden rounded-lg">
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3900.9996547141527!2d-76.9641084888993!3d-12.055007042571217!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c7db32941f4f%3A0x94b2cada4db9cf13!2sCORPORACION%20DC%20SCRL!5e0!3m2!1ses!2spe!4v1700000000000"
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen={false}
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    title="Ubicación de CORPORACION DC SCRL"
-                ></iframe>
-            </div>
-             <div className="flex items-center gap-4 mt-8">
-              <Link href="#" aria-label="Facebook" className="text-muted-foreground hover:text-primary transition-colors">
-                <Facebook className="h-6 w-6" />
-              </Link>
-              <Link href="#" aria-label="LinkedIn" className="text-muted-foreground hover:text-primary transition-colors">
-                <Linkedin className="h-6 w-6" />
-              </Link>
-              <Link href="#" aria-label="YouTube" className="text-muted-foreground hover:text-primary transition-colors">
-                <Youtube className="h-6 w-6" />
-              </Link>
-            </div>
+            <h4 className="font-semibold font-headline text-lg">Sobre Nosotros</h4>
+             <p className="text-sm text-muted-foreground">
+                SERVICIOS INDUSTRIALES DC es una empresa líder en soluciones de ingeniería, comprometida con la innovación, la calidad y la satisfacción del cliente.
+            </p>
+            <Link href="/about" className="text-sm text-primary hover:underline">
+                Conoce más
+            </Link>
           </div>
 
         </div>

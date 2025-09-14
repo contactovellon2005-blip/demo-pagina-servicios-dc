@@ -55,42 +55,40 @@ export default function BlogPage() {
 
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         {blogPosts.map((post) => (
-          <Card key={post.slug} className="flex flex-col overflow-hidden transition-all hover:shadow-xl">
-            <Link href={`/blog/${post.slug}`}>
-              <Image
-                src={post.image}
-                alt={post.title}
-                width={600}
-                height={400}
-                className="w-full h-56 object-cover"
-                data-ai-hint={post.imageHint}
-              />
-            </Link>
-            <CardHeader>
-              <CardTitle className="font-headline text-xl leading-tight">
-                <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-              </CardTitle>
-              <CardDescription className="pt-2">{post.description}</CardDescription>
-            </CardHeader>
-            <CardContent className="flex-grow" />
-            <CardFooter className="flex justify-between items-center">
-              <div className="flex items-center gap-3">
-                <Avatar className="h-10 w-10">
-                  <AvatarImage src={post.avatar} alt={post.author} />
-                  <AvatarFallback>{post.author.substring(0, 2)}</AvatarFallback>
-                </Avatar>
-                <div>
-                  <p className="font-semibold text-sm">{post.author}</p>
-                  <p className="text-xs text-muted-foreground">{post.date}</p>
+          <Link key={post.slug} href={`/blog/${post.slug}`} className="group block">
+            <Card className="flex flex-col overflow-hidden transition-all hover:shadow-xl h-full">
+                <Image
+                  src={post.image}
+                  alt={post.title}
+                  width={600}
+                  height={400}
+                  className="w-full h-56 object-cover"
+                  data-ai-hint={post.imageHint}
+                />
+              <CardHeader>
+                <CardTitle className="font-headline text-xl leading-tight group-hover:text-primary transition-colors">
+                  {post.title}
+                </CardTitle>
+                <CardDescription className="pt-2">{post.description}</CardDescription>
+              </CardHeader>
+              <CardContent className="flex-grow" />
+              <CardFooter className="flex justify-between items-center">
+                <div className="flex items-center gap-3">
+                  <Avatar className="h-10 w-10">
+                    <AvatarImage src={post.avatar} alt={post.author} />
+                    <AvatarFallback>{post.author.substring(0, 2)}</AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <p className="font-semibold text-sm">{post.author}</p>
+                    <p className="text-xs text-muted-foreground">{post.date}</p>
+                  </div>
                 </div>
-              </div>
-              <Button asChild variant="ghost" size="icon">
-                <Link href={`/blog/${post.slug}`} aria-label={`Leer más sobre ${post.title}`}>
-                  <ArrowRight />
-                </Link>
-              </Button>
-            </CardFooter>
-          </Card>
+                <div className="text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                    <ArrowRight />
+                </div>
+              </CardFooter>
+            </Card>
+          </Link>
         ))}
       </div>
     </div>

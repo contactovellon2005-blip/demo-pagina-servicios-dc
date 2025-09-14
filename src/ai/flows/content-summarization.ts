@@ -13,12 +13,12 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const SummarizeContentInputSchema = z.object({
-  text: z.string().describe('The text content to be summarized.'),
+  text: z.string().describe('El contenido de texto a resumir.'),
 });
 export type SummarizeContentInput = z.infer<typeof SummarizeContentInputSchema>;
 
 const SummarizeContentOutputSchema = z.object({
-  summary: z.string().describe('A concise summary of the input text.'),
+  summary: z.string().describe('Un resumen conciso del texto de entrada.'),
 });
 export type SummarizeContentOutput = z.infer<typeof SummarizeContentOutputSchema>;
 
@@ -30,7 +30,7 @@ const prompt = ai.definePrompt({
   name: 'summarizeContentPrompt',
   input: {schema: SummarizeContentInputSchema},
   output: {schema: SummarizeContentOutputSchema},
-  prompt: `Summarize the following text in a concise manner:
+  prompt: `Resume el siguiente texto de forma concisa:
 
 {{{text}}}`,
 });

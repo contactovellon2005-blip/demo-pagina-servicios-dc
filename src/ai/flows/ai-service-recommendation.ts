@@ -15,15 +15,15 @@ import {z} from 'genkit';
 const RecommendServicesInputSchema = z.object({
   projectRequirements: z
     .string()
-    .describe('A detailed description of the user\'s project requirements.'),
+    .describe('Una descripción detallada de los requisitos del proyecto del usuario.'),
 });
 export type RecommendServicesInput = z.infer<typeof RecommendServicesInputSchema>;
 
 const RecommendServicesOutputSchema = z.object({
   recommendedServices: z
     .string()
-    .describe('A list of service combinations recommended for the project.'),
-  reasoning: z.string().describe('The AI\'s reasoning for the recommendations.'),
+    .describe('Una lista de combinaciones de servicios recomendadas para el proyecto.'),
+  reasoning: z.string().describe('El razonamiento de la IA para las recomendaciones.'),
 });
 export type RecommendServicesOutput = z.infer<typeof RecommendServicesOutputSchema>;
 
@@ -35,11 +35,11 @@ const prompt = ai.definePrompt({
   name: 'recommendServicesPrompt',
   input: {schema: RecommendServicesInputSchema},
   output: {schema: RecommendServicesOutputSchema},
-  prompt: `You are an AI assistant that specializes in recommending service combinations based on project requirements.
+  prompt: `Eres un asistente de IA que se especializa en recomendar combinaciones de servicios basadas en los requisitos del proyecto.
 
-  Based on the project requirements provided, recommend the most suitable service combinations and explain your reasoning.
+  Basado en los requisitos del proyecto proporcionados, recomienda las combinaciones de servicios más adecuadas y explica tu razonamiento.
 
-  Project Requirements: {{{projectRequirements}}}
+  Requisitos del Proyecto: {{{projectRequirements}}}
   `,
 });
 

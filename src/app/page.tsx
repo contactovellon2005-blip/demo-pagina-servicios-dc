@@ -17,17 +17,17 @@ export default function Home() {
           </div>
           <div className="relative z-10 p-4 sm:p-6 md:p-8 space-y-4">
             <h1 className="text-4xl font-extrabold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl font-headline text-primary-foreground drop-shadow-lg">
-              Engineering the Future of Industry
+              Diseñando el Futuro de la Industria
             </h1>
             <p className="max-w-[700px] mx-auto text-lg text-primary-foreground/90 md:text-xl drop-shadow-md">
-              Leveraging AI and advanced engineering to provide innovative solutions for complex industrial challenges.
+              Aprovechando la IA y la ingeniería avanzada para ofrecer soluciones innovadoras a desafíos industriales complejos.
             </p>
             <div className="space-x-4 mt-6">
               <Button asChild size="lg" className="font-bold">
-                <Link href="#services">Our Services</Link>
+                <Link href="#services">Nuestros Servicios</Link>
               </Button>
               <Button asChild size="lg" variant="secondary" className="font-bold">
-                 <Link href="/contact">Contact Us</Link>
+                 <Link href="/contact">Contáctanos</Link>
               </Button>
             </div>
           </div>
@@ -37,10 +37,10 @@ export default function Home() {
           <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-secondary/20 px-3 py-1 text-sm text-accent font-medium">Our Services</div>
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">A Solution for Every Challenge</h2>
+                <div className="inline-block rounded-lg bg-secondary/20 px-3 py-1 text-sm text-accent font-medium">Nuestros Servicios</div>
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Una Solución para Cada Desafío</h2>
                 <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  From custom engineering to AI integration, we offer a comprehensive suite of services to elevate your industrial operations.
+                  Desde ingeniería a medida hasta integración de IA, ofrecemos un conjunto completo de servicios para elevar sus operaciones industriales.
                 </p>
               </div>
             </div>
@@ -72,9 +72,9 @@ export default function Home() {
         <section id="clients" className="w-full py-12 md:py-24 lg:py-32 bg-background">
           <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Trusted by Industry Leaders</h2>
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Con la Confianza de Líderes de la Industria</h2>
               <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                We partner with innovative companies to push the boundaries of what's possible.
+                Nos asociamos con empresas innovadoras para superar los límites de lo posible.
               </p>
             </div>
             <div className="mt-12">

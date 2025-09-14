@@ -14,7 +14,7 @@ import { Separator } from './ui/separator';
 
 const FormSchema = z.object({
   projectRequirements: z.string().min(50, {
-    message: "Please describe your project requirements in at least 50 characters.",
+    message: "Por favor, describe los requisitos de tu proyecto en al menos 50 caracteres.",
   }),
 });
 
@@ -38,7 +38,7 @@ export function ServiceRecommender() {
         const recommendation = await recommendServices(data);
         setResult(recommendation);
       } catch (e) {
-        setError("An error occurred while getting your recommendation. Please try again.");
+        setError("Ocurrió un error al obtener tu recomendación. Por favor, inténtalo de nuevo.");
       }
     });
   }
@@ -46,19 +46,19 @@ export function ServiceRecommender() {
   return (
     <div className="grid md:grid-cols-2 gap-12 items-center">
       <div className="space-y-4">
-        <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm text-primary font-medium">AI-Powered</div>
-        <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline">Find the Perfect Service Combination</h2>
+        <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm text-primary font-medium">Con tecnología de IA</div>
+        <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline">Encuentra la Combinación de Servicios Perfecta</h2>
         <p className="text-muted-foreground md:text-xl">
-          Not sure where to start? Describe your project, and our AI will analyze your needs to recommend the best services to achieve your goals.
+          ¿No estás seguro por dónde empezar? Describe tu proyecto y nuestra IA analizará tus necesidades para recomendarte los mejores servicios para alcanzar tus objetivos.
         </p>
       </div>
       <Card className="shadow-lg">
         <CardHeader>
           <CardTitle className="font-headline flex items-center gap-2">
             <Wand2 className="h-6 w-6 text-accent" />
-            Service Recommender
+            Recomendador de Servicios
           </CardTitle>
-          <CardDescription>Enter your project details below.</CardDescription>
+          <CardDescription>Introduce los detalles de tu proyecto a continuación.</CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -68,10 +68,10 @@ export function ServiceRecommender() {
                 name="projectRequirements"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Project Requirements</FormLabel>
+                    <FormLabel>Requisitos del Proyecto</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="e.g., 'We need to automate our packaging line to increase speed and reduce errors. We're interested in robotics and a quality control system...'"
+                        placeholder="Ej: 'Necesitamos automatizar nuestra línea de empaque para aumentar la velocidad y reducir errores. Estamos interesados en robótica y un sistema de control de calidad...'"
                         className="min-h-[150px] resize-none"
                         {...field}
                       />
@@ -84,9 +84,9 @@ export function ServiceRecommender() {
                 {isPending ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Analyzing...
+                    Analizando...
                   </>
-                ) : "Get Recommendation"}
+                ) : "Obtener Recomendación"}
               </Button>
             </form>
           </Form>
@@ -98,13 +98,13 @@ export function ServiceRecommender() {
                 {error && <p className="text-sm text-destructive">{error}</p>}
                 {result && (
                   <div className="space-y-4">
-                    <h3 className="font-semibold text-lg font-headline">Our Recommendation</h3>
+                    <h3 className="font-semibold text-lg font-headline">Nuestra Recomendación</h3>
                     <div>
-                      <h4 className="font-medium">Recommended Services:</h4>
+                      <h4 className="font-medium">Servicios Recomendados:</h4>
                       <p className="text-sm text-muted-foreground">{result.recommendedServices}</p>
                     </div>
                     <div>
-                      <h4 className="font-medium">Reasoning:</h4>
+                      <h4 className="font-medium">Justificación:</h4>
                       <p className="text-sm text-muted-foreground">{result.reasoning}</p>
                     </div>
                   </div>

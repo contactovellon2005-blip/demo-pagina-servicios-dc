@@ -3,27 +3,27 @@ import { Cog, Bot, Wrench, BarChart } from 'lucide-react';
 export const services = [
   {
     icon: Cog,
-    title: 'Advanced Mechanical Engineering',
-    description: 'Our team provides top-tier mechanical engineering solutions, from conceptual design to detailed analysis and prototyping. We leverage state-of-the-art software and methodologies to deliver robust and efficient mechanical systems tailored to your specific industrial needs. This includes finite element analysis, computational fluid dynamics, and thermal modeling to ensure optimal performance and reliability.',
-    slug: 'mechanical-engineering',
+    title: 'Ingeniería Mecánica Avanzada',
+    description: 'Nuestro equipo ofrece soluciones de ingeniería mecánica de primer nivel, desde el diseño conceptual hasta el análisis detallado y la creación de prototipos. Aprovechamos software y metodologías de vanguardia para ofrecer sistemas mecánicos robustos y eficientes adaptados a sus necesidades industriales específicas. Esto incluye análisis de elementos finitos, dinámica de fluidos computacional y modelado térmico para garantizar un rendimiento y una fiabilidad óptimos.',
+    slug: 'ingenieria-mecanica',
   },
   {
     icon: Bot,
-    title: 'AI & Automation Integration',
-    description: 'We specialize in integrating artificial intelligence and automation into existing industrial processes. Our solutions enhance productivity, reduce operational costs, and improve safety. From robotic process automation (RPA) to machine learning models for predictive maintenance, we help you build the smart factory of the future, ensuring a seamless transition and continuous support.',
-    slug: 'ai-automation',
+    title: 'Integración de IA y Automatización',
+    description: 'Nos especializamos en la integración de inteligencia artificial y automatización en procesos industriales existentes. Nuestras soluciones mejoran la productividad, reducen los costos operativos y aumentan la seguridad. Desde la automatización de procesos robóticos (RPA) hasta modelos de aprendizaje automático para el mantenimiento predictivo, lo ayudamos a construir la fábrica inteligente del futuro, garantizando una transición fluida y un soporte continuo.',
+    slug: 'ia-automatizacion',
   },
   {
     icon: Wrench,
-    title: 'Custom Tooling & Fabrication',
-    description: 'Servicios Industriales DC offers bespoke tooling and fabrication services. We design and manufacture custom jigs, fixtures, and components with high precision and quality materials. Our state-of-the-art workshop is equipped for CNC machining, 3D printing, and metal fabrication, allowing us to produce parts that meet the most demanding specifications for any industry.',
-    slug: 'custom-tooling',
+    title: 'Herramental y Fabricación a Medida',
+    description: 'Servicios Industriales DC ofrece servicios de fabricación y herramental a medida. Diseñamos y fabricamos plantillas, accesorios y componentes personalizados con alta precisión y materiales de calidad. Nuestro taller de última generación está equipado para mecanizado CNC, impresión 3D y fabricación de metales, lo que nos permite producir piezas que cumplen con las especificaciones más exigentes para cualquier industria.',
+    slug: 'herramental-medida',
   },
   {
     icon: BarChart,
-    title: 'Process Optimization Consulting',
-    description: 'Our experts analyze your current manufacturing and operational workflows to identify bottlenecks and areas for improvement. Using methodologies like Lean Six Sigma and data analytics, we develop strategies to streamline your processes, increase throughput, and reduce waste. We provide a comprehensive report and a roadmap for implementation.',
-    slug: 'process-optimization',
+    title: 'Consultoría en Optimización de Procesos',
+    description: 'Nuestros expertos analizan sus flujos de trabajo operativos y de fabricación actuales para identificar cuellos de botella y áreas de mejora. Utilizando metodologías como Lean Six Sigma y análisis de datos, desarrollamos estrategias para optimizar sus procesos, aumentar el rendimiento y reducir el desperdicio. Proporcionamos un informe completo y una hoja de ruta para la implementación.',
+    slug: 'optimizacion-procesos',
   },
 ];
 

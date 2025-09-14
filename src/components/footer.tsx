@@ -10,7 +10,7 @@ export function Footer() {
             <Mountain className="h-6 w-6 text-primary" />
             <p className="text-sm font-bold font-headline">SERVICIOS INDUSTRIALES DC</p>
           </div>
-          <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} All rights reserved.</p>
+          <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Todos los derechos reservados.</p>
           <div className="flex items-center gap-4">
             <Link href="#" aria-label="Twitter">
               <Twitter className="h-5 w-5 transition-colors hover:text-primary" />

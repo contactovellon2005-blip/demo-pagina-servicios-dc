@@ -8,10 +8,10 @@ import { ThemeToggle } from "./theme-toggle";
 
 export function Header() {
   const navLinks = [
-    { href: "/#services", label: "Services" },
-    { href: "/#recommender", label: "AI Recommender" },
-    { href: "/#clients", label: "Clients" },
-    { href: "/contact", label: "Contact" },
+    { href: "/#services", label: "Servicios" },
+    { href: "/#recommender", label: "Recomendador IA" },
+    { href: "/#clients", label: "Clientes" },
+    { href: "/contact", label: "Contacto" },
   ];
 
   return (
@@ -42,7 +42,7 @@ export function Header() {
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon">
                   <Menu className="h-5 w-5" />
-                  <span className="sr-only">Toggle Menu</span>
+                  <span className="sr-only">Abrir Menú</span>
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="pr-0">

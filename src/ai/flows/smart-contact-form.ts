@@ -12,16 +12,16 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const SmartContactFormInputSchema = z.object({
-  name: z.string().describe('The name of the user.'),
-  email: z.string().email().describe('The email address of the user.'),
-  message: z.string().describe('The message from the user.'),
+  name: z.string().describe('El nombre del usuario.'),
+  email: z.string().email().describe('La dirección de correo electrónico del usuario.'),
+  message: z.string().describe('El mensaje del usuario.'),
 });
 export type SmartContactFormInput = z.infer<typeof SmartContactFormInputSchema>;
 
 const SmartContactFormOutputSchema = z.object({
-  isValid: z.boolean().describe('Whether the input is valid or not.'),
-  category: z.string().describe('The category of the message.'),
-  reason: z.string().describe('The reason for the category.'),
+  isValid: z.boolean().describe('Si la entrada es válida o no.'),
+  category: z.string().describe('La categoría del mensaje.'),
+  reason: z.string().describe('La razón de la categoría.'),
 });
 export type SmartContactFormOutput = z.infer<typeof SmartContactFormOutputSchema>;
 
@@ -33,20 +33,20 @@ const prompt = ai.definePrompt({
   name: 'smartContactFormPrompt',
   input: {schema: SmartContactFormInputSchema},
   output: {schema: SmartContactFormOutputSchema},
-  prompt: `You are an AI assistant that validates and categorizes contact form messages.
+  prompt: `Eres un asistente de IA que valida y categoriza los mensajes de un formulario de contacto.
 
-  Determine if the message is valid and categorize the message based on the content.
-  If the message is invalid, explain why in the reason field.
+  Determina si el mensaje es válido y clasifícalo según su contenido.
+  Si el mensaje no es válido, explica por qué en el campo de la razón.
 
-  Name: {{{name}}}
-  Email: {{{email}}}
-  Message: {{{message}}}
+  Nombre: {{{name}}}
+  Correo Electrónico: {{{email}}}
+  Mensaje: {{{message}}}
 
-  Return a JSON object with the following format:
+  Devuelve un objeto JSON con el siguiente formato:
   {
     "isValid": boolean,
-    "category": string, // e.g., "Sales", "Support", "General Inquiry"
-    "reason": string // e.g., "Valid", "Invalid email", "Inappropriate content"
+    "category": string, // e.g., "Ventas", "Soporte", "Consulta General"
+    "reason": string // e.g., "Válido", "Correo electrónico no válido", "Contenido inapropiado"
   }`,
 });
 

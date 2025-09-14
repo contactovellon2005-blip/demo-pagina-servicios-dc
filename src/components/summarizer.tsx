@@ -39,23 +39,23 @@ export function Summarizer({ text }: { text: string }) {
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>
         <Button variant="link" className="mt-4 mx-auto">
-          View Details & Summary
+          Ver Detalles y Resumen
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[625px]">
         <DialogHeader>
-          <DialogTitle className="font-headline">Content Details</DialogTitle>
+          <DialogTitle className="font-headline">Detalles del Contenido</DialogTitle>
           <DialogDescription>
-            AI-generated summary and full description.
+            Resumen generado por IA y descripción completa.
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-6 py-4">
           <div className="space-y-2">
-            <h3 className="font-semibold text-lg font-headline">AI Summary</h3>
+            <h3 className="font-semibold text-lg font-headline">Resumen IA</h3>
             {isPending ? (
               <div className="flex items-center space-x-2 text-muted-foreground">
                 <Loader2 className="h-4 w-4 animate-spin" />
-                <span>Generating summary...</span>
+                <span>Generando resumen...</span>
               </div>
             ) : (
               <p className="text-sm text-muted-foreground italic border-l-4 border-accent pl-4 py-2 bg-accent/10">
@@ -64,14 +64,14 @@ export function Summarizer({ text }: { text: string }) {
             )}
           </div>
           <div className="space-y-2">
-            <h3 className="font-semibold text-lg font-headline">Full Description</h3>
+            <h3 className="font-semibold text-lg font-headline">Descripción Completa</h3>
             <p className="text-sm text-muted-foreground">{text}</p>
           </div>
         </div>
         <DialogFooter>
           <DialogClose asChild>
             <Button type="button" variant="secondary">
-              Close
+              Cerrar
             </Button>
           </DialogClose>
         </DialogFooter>

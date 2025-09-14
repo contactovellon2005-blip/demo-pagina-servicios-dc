@@ -14,9 +14,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Loader2, Send, CheckCircle2 } from 'lucide-react';
 
 const FormSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters."),
-  email: z.string().email("Please enter a valid email address."),
-  message: z.string().min(10, "Message must be at least 10 characters."),
+  name: z.string().min(2, "El nombre debe tener al menos 2 caracteres."),
+  email: z.string().email("Por favor, introduce una dirección de correo electrónico válida."),
+  message: z.string().min(10, "El mensaje debe tener al menos 10 caracteres."),
 });
 
 export function ContactForm() {
@@ -40,23 +40,23 @@ export function ContactForm() {
         const result = await smartContactForm(data);
         if (result.isValid) {
           toast({
-            title: "Message Sent!",
-            description: `Thank you, ${data.name}. We've received your message (classified as: ${result.category}) and will be in touch shortly.`,
+            title: "¡Mensaje Enviado!",
+            description: `Gracias, ${data.name}. Hemos recibido tu mensaje (clasificado como: ${result.category}) y nos pondremos en contacto en breve.`,
           });
           form.reset();
           setIsSuccess(true);
         } else {
           toast({
             variant: "destructive",
-            title: "Validation Error",
-            description: result.reason || "The AI system could not validate your message. Please review and try again.",
+            title: "Error de Validación",
+            description: result.reason || "El sistema de IA no pudo validar tu mensaje. Por favor, revísalo e inténtalo de nuevo.",
           });
         }
       } catch (e) {
         toast({
           variant: "destructive",
-          title: "Submission Failed",
-          description: "An unexpected error occurred. Please try again later.",
+          title: "Fallo en el Envío",
+          description: "Ocurrió un error inesperado. Por favor, inténtalo de nuevo más tarde.",
         });
       }
     });
@@ -65,8 +65,8 @@ export function ContactForm() {
   return (
     <Card className="shadow-lg">
       <CardHeader>
-        <CardTitle className="font-headline">Contact Us</CardTitle>
-        <CardDescription>We typically respond within 24 hours.</CardDescription>
+        <CardTitle className="font-headline">Contáctanos</CardTitle>
+        <CardDescription>Normalmente respondemos en 24 horas.</CardDescription>
       </CardHeader>
       <CardContent>
         {isSuccess ? (
@@ -74,9 +74,9 @@ export function ContactForm() {
              <div className="bg-green-100 dark:bg-green-900/20 p-3 rounded-full">
                 <CheckCircle2 className="w-8 h-8 text-green-500 dark:text-green-400" />
             </div>
-            <h3 className="text-xl font-bold font-headline">Thank You!</h3>
-            <p className="text-muted-foreground">Your message has been successfully sent.</p>
-            <Button onClick={() => setIsSuccess(false)}>Send Another Message</Button>
+            <h3 className="text-xl font-bold font-headline">¡Gracias!</h3>
+            <p className="text-muted-foreground">Tu mensaje ha sido enviado con éxito.</p>
+            <Button onClick={() => setIsSuccess(false)}>Enviar Otro Mensaje</Button>
           </div>
         ) : (
           <Form {...form}>
@@ -86,7 +86,7 @@ export function ContactForm() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Name</FormLabel>
+                    <FormLabel>Nombre</FormLabel>
                     <FormControl>
                       <Input placeholder="John Doe" {...field} />
                     </FormControl>
@@ -99,7 +99,7 @@ export function ContactForm() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel>Correo Electrónico</FormLabel>
                     <FormControl>
                       <Input placeholder="john.doe@example.com" {...field} />
                     </FormControl>
@@ -112,10 +112,10 @@ export function ContactForm() {
                 name="message"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Message</FormLabel>
+                    <FormLabel>Mensaje</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="Tell us how we can help..."
+                        placeholder="Cuéntanos cómo podemos ayudarte..."
                         className="min-h-[120px] resize-none"
                         {...field}
                       />
@@ -128,12 +128,12 @@ export function ContactForm() {
                 {isPending ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Submitting...
+                    Enviando...
                   </>
                 ) : (
                   <>
                     <Send className="mr-2 h-4 w-4" />
-                    Send Message
+                    Enviar Mensaje
                   </>
                 )}
               </Button>

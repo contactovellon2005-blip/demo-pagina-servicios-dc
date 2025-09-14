@@ -6,10 +6,10 @@ export default function ContactPage() {
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center space-y-4 text-center">
           <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">
-            Get in Touch
+            Ponte en Contacto
           </h1>
           <p className="max-w-[600px] text-muted-foreground md:text-xl">
-            Have a project in mind or just want to say hello? Fill out the form below and we'll get back to you.
+            ¿Tienes un proyecto en mente o solo quieres saludar? Completa el siguiente formulario y nos pondremos en contacto contigo.
           </p>
         </div>
         <div className="mx-auto w-full max-w-2xl mt-12">

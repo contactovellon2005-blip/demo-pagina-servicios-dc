@@ -32,14 +32,11 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 items-center">
-        <div className="flex items-center">
+        <div className="mr-4 flex items-center">
           <Link href="/" className="flex items-center space-x-2">
             <Logo className="h-8 w-8 text-primary" />
             <span className="hidden font-bold sm:inline-block font-headline">
               SERVICIOS INDUSTRIALES DC
-            </span>
-             <span className="font-bold sm:hidden font-headline">
-              SIDG
             </span>
           </Link>
         </div>
@@ -69,9 +66,7 @@ export function Header() {
                         key={service.title}
                         title={service.title}
                         href={`/services/${service.slug}`}
-                      >
-                        {service.description.substring(0, 80)}...
-                      </ListItem>
+                      />
                     ))}
                   </ul>
                 </NavigationMenuContent>
@@ -166,9 +161,6 @@ const ListItem = React.forwardRef<
           {...props}
         >
           <div className="text-sm font-medium leading-none">{title}</div>
-          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-            {children}
-          </p>
         </a>
       </NavigationMenuLink>
     </li>

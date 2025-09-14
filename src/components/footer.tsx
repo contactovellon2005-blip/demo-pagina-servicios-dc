@@ -2,15 +2,10 @@
 
 import Link from 'next/link';
 import { Facebook, Linkedin, MapPin, Phone, Mail, Youtube } from 'lucide-react';
-import { useState, useEffect } from 'react';
 import { services } from '@/lib/placeholder-data';
 
 export function Footer() {
-  const [currentYear, setCurrentYear] = useState(new Date().getFullYear());
-
-  useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
-  }, []);
+  const currentYear = new Date().getFullYear();
 
   return (
     <footer className="border-t bg-card text-card-foreground">

@@ -78,13 +78,16 @@ export function Header() {
                 <NavigationMenuContent>
                   <ul className="flex flex-col w-[300px] gap-1 p-3">
                     {services.map((service) => (
-                      <ListItem
-                        key={service.title}
-                        title={service.title}
-                        href={`/services/${service.slug}`}
-                      >
-                        {service.description}
-                      </ListItem>
+                       <li key={service.title}>
+                        <NavigationMenuLink asChild>
+                           <Link
+                            href={`/services/${service.slug}`}
+                            className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                          >
+                            <div className="text-sm font-medium leading-none">{service.title}</div>
+                          </Link>
+                        </NavigationMenuLink>
+                      </li>
                     ))}
                   </ul>
                 </NavigationMenuContent>

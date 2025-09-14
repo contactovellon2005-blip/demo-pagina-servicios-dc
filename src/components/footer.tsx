@@ -48,8 +48,8 @@ export function Footer() {
              </div>
           </div>
 
-        </div>
-        <div className="border-t pt-6 flex flex-col items-center justify-center space-y-4">
+          <div className="space-y-3">
+            <h4 className="font-semibold font-headline text-lg">Redes Sociales</h4>
             <div className="flex items-center gap-4">
               <Link href="#" aria-label="Facebook" className="text-muted-foreground hover:text-primary transition-colors">
                 <Facebook className="h-6 w-6" />
@@ -61,6 +61,10 @@ export function Footer() {
                 <Youtube className="h-6 w-6" />
               </Link>
             </div>
+          </div>
+
+        </div>
+        <div className="border-t pt-6 flex flex-col items-center justify-center">
             <p className="text-sm text-muted-foreground">
                 © 2025 Todos los derechos reservados.
             </p>

@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { Menu, Mountain } from "lucide-react";
+import { Menu } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
+import { Logo } from "./logo";
 
 export function Header() {
   const navLinks = [
@@ -19,7 +20,7 @@ export function Header() {
       <div className="container flex h-14 items-center">
         <div className="mr-4 hidden md:flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <Mountain className="h-6 w-6 text-primary" />
+            <Logo className="h-6 w-6 text-primary" />
             <span className="hidden font-bold sm:inline-block font-headline">
               SERVICIOS INDUSTRIALES DC
             </span>
@@ -47,7 +48,7 @@ export function Header() {
               </SheetTrigger>
               <SheetContent side="left" className="pr-0">
                 <Link href="/" className="mr-6 flex items-center space-x-2">
-                  <Mountain className="h-6 w-6 text-primary" />
+                  <Logo className="h-6 w-6 text-primary" />
                   <span className="font-bold font-headline">
                     SERVICIOS INDUSTRIALES DC
                   </span>
@@ -68,7 +69,7 @@ export function Header() {
             </Sheet>
           </div>
            <Link href="/" className="flex items-center space-x-2 md:hidden">
-            <Mountain className="h-6 w-6 text-primary" />
+            <Logo className="h-6 w-6 text-primary" />
             <span className="font-bold font-headline">
               SIDG
             </span>

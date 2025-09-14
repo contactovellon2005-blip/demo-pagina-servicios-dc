@@ -1,8 +1,9 @@
 "use client";
 
 import Link from 'next/link';
-import { Mountain, Twitter, Github, Linkedin } from 'lucide-react';
+import { Twitter, Github, Linkedin } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { Logo } from './logo';
 
 export function Footer() {
   const [currentYear, setCurrentYear] = useState(new Date().getFullYear());
@@ -16,7 +17,7 @@ export function Footer() {
       <div className="container py-8">
         <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
           <div className="flex items-center gap-2">
-            <Mountain className="h-6 w-6 text-primary" />
+            <Logo className="h-6 w-6 text-primary" />
             <p className="text-sm font-bold font-headline">SERVICIOS INDUSTRIALES DC</p>
           </div>
           <p className="text-sm text-muted-foreground">© {currentYear} Todos los derechos reservados.</p>

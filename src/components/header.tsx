@@ -56,7 +56,7 @@ export function Header() {
           </Link>
         </div>
         <div className="flex flex-1 items-center justify-end space-x-2">
-           <NavigationMenu className="hidden md:flex ml-6 mr-auto">
+          <NavigationMenu className="hidden md:flex ml-6 mr-auto">
             <NavigationMenuList>
               <NavigationMenuItem>
                 <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
@@ -64,7 +64,7 @@ export function Header() {
                 </NavigationMenuLink>
               </NavigationMenuItem>
               <NavigationMenuItem>
-                 <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
                   <Link href="/about">Nosotros</Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
@@ -73,7 +73,7 @@ export function Header() {
                 <NavigationMenuContent>
                   <ul className="flex flex-col w-[300px] gap-1 p-3">
                     {services.map((service) => (
-                       <ListItem
+                      <ListItem
                         key={service.title}
                         href={`/services/${service.slug}`}
                         title={service.title}
@@ -83,17 +83,17 @@ export function Header() {
                 </NavigationMenuContent>
               </NavigationMenuItem>
               <NavigationMenuItem>
-                 <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
                   <Link href="/blog">Blog</Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
               <NavigationMenuItem>
-                 <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
                   <Link href="/#clients">Clientes</Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
-               <NavigationMenuItem>
-                 <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+              <NavigationMenuItem>
+                <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
                   <Link href="/contact">Contacto</Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
@@ -125,20 +125,20 @@ export function Header() {
                       {link.label}
                     </Link>
                   ))}
-                   <div className="pl-4">
-                     <p className="text-sm font-medium text-muted-foreground">Unidades de negocio</p>
-                     <div className="flex flex-col space-y-2 mt-2">
-                        {services.map((service) => (
-                            <Link
-                            key={service.slug}
-                            href={`/services/${service.slug}`}
-                            className="text-sm transition-colors hover:text-primary"
-                            >
-                            {service.title}
-                            </Link>
-                        ))}
-                     </div>
-                   </div>
+                  <div className="pl-4">
+                    <p className="text-sm font-medium text-muted-foreground">Unidades de negocio</p>
+                    <div className="flex flex-col space-y-2 mt-2">
+                      {services.map((service) => (
+                        <Link
+                          key={service.slug}
+                          href={`/services/${service.slug}`}
+                          className="text-sm transition-colors hover:text-primary"
+                        >
+                          {service.title}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </SheetContent>
             </Sheet>

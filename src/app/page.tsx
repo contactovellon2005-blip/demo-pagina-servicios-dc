@@ -16,10 +16,10 @@ export default function Home() {
             <HeroAnimation />
           </div>
           <div className="relative z-10 p-4 sm:p-6 md:p-8 space-y-4">
-            <h1 className="text-4xl font-extrabold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl font-headline text-primary-foreground drop-shadow-lg">
+            <h1 className="text-4xl font-extrabold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl font-headline text-primary-foreground dark:text-foreground drop-shadow-lg">
               Diseñando el Futuro de la Industria
             </h1>
-            <p className="max-w-[700px] mx-auto text-lg text-primary-foreground/90 md:text-xl drop-shadow-md">
+            <p className="max-w-[700px] mx-auto text-lg text-primary-foreground/90 dark:text-foreground/90 md:text-xl drop-shadow-md">
               Aprovechando la IA y la ingeniería avanzada para ofrecer soluciones innovadoras a desafíos industriales complejos.
             </p>
             <div className="space-x-4 mt-6">
@@ -44,7 +44,7 @@ export default function Home() {
                 </p>
               </div>
             </div>
-            <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:max-w-none lg:grid-cols-5 mt-12">
+            <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:max-w-none lg:grid-cols-4 mt-12">
               {services.map((service) => (
                 <Link key={service.title} href={`/services/${service.slug}`} className="flex">
                   <Card className="h-full flex flex-col transition-all hover:shadow-xl hover:-translate-y-2 w-full">

@@ -3,7 +3,7 @@ import { Cog, Wrench, ShieldCheck, Scissors } from 'lucide-react';
 export const services = [
   {
     icon: Wrench,
-    title: 'Ingeniería Eléctrica Avanzada',
+    title: 'Soluciones Eléctricas Avanzadas',
     description: 'Ofrecemos soluciones completas de ingeniería eléctrica, incluyendo el diseño de sistemas de potencia, control y automatización. Nuestro equipo se especializa en la modernización de sistemas eléctricos industriales para mejorar la eficiencia energética, la confiabilidad y la seguridad, cumpliendo con las normativas más recientes.',
     slug: 'ingenieria-electrica',
     imageHint: 'electrical engineering',

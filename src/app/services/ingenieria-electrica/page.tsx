@@ -40,7 +40,7 @@ export default function IngenieriaElectricaPage() {
       <header className="text-center mb-12">
         <Zap className="mx-auto h-12 w-12 text-primary" />
         <h1 className="text-4xl font-extrabold tracking-tighter sm:text-5xl md:text-6xl font-headline mt-4">
-          Ingeniería Eléctrica Avanzada
+          Soluciones Eléctricas Avanzadas
         </h1>
         <p className="max-w-2xl mx-auto mt-4 text-muted-foreground md:text-xl">
           Soluciones innovadoras y seguras para los desafíos eléctricos de la industria moderna.

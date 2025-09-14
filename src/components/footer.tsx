@@ -49,8 +49,7 @@ export function Footer() {
           </div>
 
           <div className="space-y-3">
-            <h4 className="font-semibold font-headline text-lg">Redes Sociales</h4>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 mt-8">
               <Link href="#" aria-label="Facebook" className="text-muted-foreground hover:text-primary transition-colors">
                 <Facebook className="h-6 w-6" />
               </Link>

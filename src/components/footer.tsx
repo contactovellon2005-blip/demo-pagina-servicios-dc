@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import { Facebook, Linkedin, MapPin, Phone, Mail } from 'lucide-react';
+import { Facebook, Linkedin, MapPin, Phone, Mail, Youtube } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { services } from '@/lib/placeholder-data';
 
@@ -15,7 +15,7 @@ export function Footer() {
   return (
     <footer className="border-t bg-card text-card-foreground">
       <div className="container py-8">
-        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3">
+        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3 mb-8">
           
           <div className="space-y-3">
             <h4 className="font-semibold font-headline text-lg">Contacto</h4>
@@ -31,7 +31,6 @@ export function Footer() {
               <Mail className="h-5 w-5 text-primary flex-shrink-0" />
               <p className="text-sm text-muted-foreground">ventas@corporacion-dc.com</p>
             </div>
-             <p className="text-sm text-muted-foreground pt-4">© {currentYear} Todos los derechos reservados.</p>
           </div>
           
           <div className="space-y-3">
@@ -49,8 +48,11 @@ export function Footer() {
              </div>
           </div>
 
-          <div className="space-y-3">
-            <h4 className="font-semibold font-headline text-lg">Síguenos</h4>
+        </div>
+        <div className="border-t pt-6 flex flex-col sm:flex-row items-center justify-between">
+            <p className="text-sm text-muted-foreground mb-4 sm:mb-0">
+                © {currentYear} Todos los derechos reservados.
+            </p>
             <div className="flex items-center gap-4">
               <Link href="#" aria-label="Facebook" className="text-muted-foreground hover:text-primary transition-colors">
                 <Facebook className="h-6 w-6" />
@@ -58,9 +60,10 @@ export function Footer() {
               <Link href="#" aria-label="LinkedIn" className="text-muted-foreground hover:text-primary transition-colors">
                 <Linkedin className="h-6 w-6" />
               </Link>
+              <Link href="#" aria-label="YouTube" className="text-muted-foreground hover:text-primary transition-colors">
+                <Youtube className="h-6 w-6" />
+              </Link>
             </div>
-          </div>
-
         </div>
       </div>
     </footer>

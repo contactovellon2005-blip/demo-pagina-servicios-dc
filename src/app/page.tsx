@@ -24,7 +24,7 @@ export default function Home() {
             </p>
             <div className="space-x-4 mt-6">
               <Button asChild size="lg" className="font-bold">
-                <Link href="#services">Nuestros Servicios</Link>
+                <Link href="/about">Sobre Nosotros</Link>
               </Button>
               <Button asChild size="lg" variant="secondary" className="font-bold">
                  <Link href="/contact">Contáctanos</Link>

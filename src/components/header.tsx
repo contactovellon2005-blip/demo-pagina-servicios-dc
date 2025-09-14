@@ -9,6 +9,8 @@ import { Logo } from "./logo";
 
 export function Header() {
   const navLinks = [
+    { href: "/", label: "Inicio" },
+    { href: "/about", label: "Nosotros" },
     { href: "/#services", label: "Servicios" },
     { href: "/#recommender", label: "Recomendador IA" },
     { href: "/#clients", label: "Clientes" },

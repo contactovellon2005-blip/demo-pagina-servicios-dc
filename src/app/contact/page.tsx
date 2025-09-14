@@ -9,7 +9,7 @@ export default function ContactPage() {
             Ponte en Contacto
           </h1>
           <p className="max-w-[600px] text-muted-foreground md:text-xl">
-            ¿Tienes un proyecto en mente o solo quieres saludar? Completa el siguiente formulario y nos pondremos en contacto contigo.
+            ¿Tienes un proyecto en mente? Completa el siguiente formulario y nos pondremos en contacto contigo.
           </p>
         </div>
         <div className="mx-auto w-full max-w-2xl mt-12">

@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ShieldCheck, Siren, Sprinkler, Wind, CookingPot, CheckCircle, Building, Factory } from "lucide-react";
+import { ShieldCheck, Siren, ShowerHead, Wind, Flame, CheckCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -12,7 +12,7 @@ export default function IngenieriaContraincendiosPage() {
       description: "Instalación de paneles de alarma, detectores de humo, temperatura y gases para una alerta temprana y eficaz." 
     },
     { 
-      icon: Sprinkler,
+      icon: ShowerHead,
       title: "Sistemas de Rociadores Automáticos", 
       description: "Diseño e implementación de sistemas de rociadores de agua y espuma para la supresión automática de incendios." 
     },
@@ -22,7 +22,7 @@ export default function IngenieriaContraincendiosPage() {
       description: "Soluciones con gases como FM-200 y Novec 1230 para proteger equipos críticos y áreas sensibles sin dejar residuos." 
     },
     { 
-      icon: CookingPot,
+      icon: Flame,
       title: "Sistemas de Extinción para Cocinas", 
       description: "Sistemas especializados para la supresión de incendios en cocinas comerciales e industriales." 
     },

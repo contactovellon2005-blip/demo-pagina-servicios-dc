@@ -83,7 +83,7 @@ export default function AboutPage() {
                   width={500}
                   height={500}
                   className="rounded-xl object-cover shadow-lg"
-                  data-ai-hint="engineering passion"
+                  data-ai-hint="industrial plant"
                 />
               </div>
             </div>

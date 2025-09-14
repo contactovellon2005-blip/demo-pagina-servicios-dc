@@ -1,4 +1,4 @@
-import { Cog, Wrench, BarChart, Zap, ShieldCheck } from 'lucide-react';
+import { Cog, Wrench, BarChart, Zap, ShieldCheck, Scissors } from 'lucide-react';
 
 export const services = [
   {
@@ -16,11 +16,11 @@ export const services = [
     imageHint: 'fire safety system',
   },
   {
-    icon: Wrench,
-    title: 'Herramental y Fabricación a Medida',
-    description: 'Servicios Industriales DC ofrece servicios de fabricación y herramental a medida. Diseñamos y fabricamos plantillas, accesorios y componentes personalizados con alta precisión y materiales de calidad. Nuestro taller de última generación está equipado para mecanizado CNC, impresión 3D y fabricación de metales, lo que nos permite producir piezas que cumplen con las especificaciones más exigentes para cualquier industria.',
-    slug: 'herramental-medida',
-    imageHint: 'custom fabrication',
+    icon: Scissors,
+    title: 'Corte Láser en Plancha',
+    description: 'Servicio de corte láser de planchas metálicas con tecnología de vanguardia para garantizar acabados de alta calidad y precisión milimétrica. Ideal para la fabricación de piezas y componentes industriales.',
+    slug: 'corte-laser-plancha',
+    imageHint: 'laser cutting metal',
   },
   {
     icon: Cog,

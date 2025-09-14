@@ -1,6 +1,43 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Target, Eye, Gem } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Target, Eye, Gem, Award, Lightbulb, BrainCircuit, Handshake, GitMerge, User } from 'lucide-react';
+
+const teamMembers = [
+  { name: "Carlos Rivas", role: "Director General" },
+  { name: "Ana Fernández", role: "Jefa de Ingeniería" },
+  { name: "Luis Mendoza", role: "Líder de Proyectos" },
+  { name: "Sofía Acosta", role: "Especialista en IA" },
+];
+
+const differentiators = [
+  {
+    icon: Award,
+    title: "Calidad",
+    description: "Nos adherimos a los más altos estándares, garantizando que cada proyecto se complete con precisión y excelencia."
+  },
+  {
+    icon: Lightbulb,
+    title: "Innovación",
+    description: "Buscamos constantemente soluciones creativas y tecnologías de vanguardia para resolver los desafíos más complejos."
+  },
+  {
+    icon: BrainCircuit,
+    title: "Experiencia",
+    description: "Nuestro equipo posee un profundo conocimiento y una amplia experiencia en diversas disciplinas de la ingeniería."
+  },
+  {
+    icon: Handshake,
+    title: "Compromiso",
+    description: "Estamos dedicados al éxito de nuestros clientes, construyendo relaciones a largo plazo basadas en la confianza y los resultados."
+  },
+  {
+    icon: GitMerge,
+    title: "Flexibilidad",
+    description: "Nos adaptamos a las necesidades únicas de cada proyecto, ofreciendo soluciones personalizadas y un enfoque ágil."
+  }
+];
 
 export default function AboutPage() {
   return (
@@ -102,6 +139,79 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+
+        <section className="w-full py-12 md:py-24 lg:py-32 bg-background">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+              <div className="inline-block rounded-lg bg-secondary/20 px-3 py-1 text-sm text-accent font-medium">
+                Nuestra Ventaja
+              </div>
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline">
+                Lo que nos diferencia
+              </h2>
+              <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed">
+                Nuestra dedicación a estos principios básicos asegura que entreguemos un valor excepcional en cada compromiso.
+              </p>
+            </div>
+            <div className="mx-auto grid max-w-5xl items-stretch gap-8 sm:grid-cols-2 lg:grid-cols-5 mt-12">
+              {differentiators.map((item) => (
+                <Card key={item.title} className="text-center h-full flex flex-col items-center p-4 border-transparent shadow-none bg-transparent">
+                   <div className="bg-primary/10 p-4 rounded-full mb-4">
+                    <item.icon className="h-8 w-8 text-primary" />
+                  </div>
+                  <h3 className="text-lg font-bold font-headline">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground mt-2">{item.description}</p>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="w-full py-12 md:py-24 lg:py-32 bg-card">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+               <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm text-primary font-medium">
+                El Talento Detrás del Éxito
+              </div>
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline">
+                Conoce a Nuestro Equipo
+              </h2>
+              <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed">
+                Expertos apasionados y dedicados a impulsar la innovación en la industria.
+              </p>
+            </div>
+            <div className="mx-auto grid max-w-5xl gap-8 sm:grid-cols-2 md:grid-cols-4 mt-12">
+              {teamMembers.map((member, index) => (
+                <div key={member.name} className="flex flex-col items-center text-center">
+                   <div className="relative w-40 h-40 rounded-full overflow-hidden mb-4 shadow-lg">
+                    <Image
+                      src={`https://picsum.photos/seed/team-${index + 1}/200/200`}
+                      alt={`Foto de ${member.name}`}
+                      fill
+                      className="object-cover"
+                      data-ai-hint="professional portrait"
+                    />
+                  </div>
+                  <h3 className="text-lg font-bold font-headline">{member.name}</h3>
+                  <p className="text-sm text-muted-foreground">{member.role}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        
+        <section className="w-full py-12 md:py-24 lg:py-32 bg-background">
+          <div className="container text-center px-4 md:px-6">
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl font-headline">¿Interesado en unirte a nuestro equipo?</h2>
+            <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl mt-4">
+              Siempre estamos buscando personas talentosas y apasionadas. Explora nuestras oportunidades o contáctanos para saber más.
+            </p>
+            <Button asChild size="lg" className="mt-6 font-bold">
+              <Link href="/contact">Ponte en Contacto</Link>
+            </Button>
+          </div>
+        </section>
+
       </main>
     </div>
   );

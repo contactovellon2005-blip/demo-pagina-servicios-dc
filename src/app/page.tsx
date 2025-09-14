@@ -20,7 +20,7 @@ export default function Home() {
               Diseñando el Futuro de la Industria
             </h1>
             <p className="max-w-[700px] mx-auto text-lg text-primary-foreground/90 dark:text-foreground/90 md:text-xl drop-shadow-md">
-              Aprovechando la IA y la ingeniería avanzada para ofrecer soluciones innovadoras a desafíos industriales complejos.
+              Soluciones Electromecánicas Innovadoras: Expertos con Tecnología Avanzada para sus Desafíos Industriales Más Exigentes.
             </p>
             <div className="space-x-4 mt-6">
               <Button asChild size="lg" className="font-bold">

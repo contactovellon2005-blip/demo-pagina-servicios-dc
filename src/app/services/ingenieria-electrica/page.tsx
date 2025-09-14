@@ -26,10 +26,12 @@ const projects = [
 ];
 
 const equipment = [
-    { name: "Analizador de Calidad de Energía Fluke", use: "Mediciones precisas de parámetros eléctricos." },
-    { name: "Cámara Termográfica FLIR", use: "Detección de puntos calientes en tableros y equipos." },
-    { name: "Software de Diseño ETAP", use: "Modelado y simulación de sistemas eléctricos de potencia." },
-    { name: "Megóhmetro Digital", use: "Pruebas de resistencia de aislamiento en motores y cables." },
+    { name: "Transformadores de Potencia", description: "Suministramos transformadores en aceite y secos, diseñados para una máxima eficiencia y fiabilidad.", image: "https://picsum.photos/seed/equipment-1/600/400", hint: "power transformer" },
+    { name: "Celdas de Media Tensión", description: "Celdas modulares para distribución secundaria, compactas, seguras y adaptables a sus necesidades.", image: "https://picsum.photos/seed/equipment-2/600/400", hint: "switch gear" },
+    { name: "Tableros de Control y Distribución", description: "Fabricamos tableros eléctricos a medida para control de motores, distribución de fuerza y automatización.", image: "https://picsum.photos/seed/equipment-3/600/400", hint: "electrical panel" },
+    { name: "Grupos Electrógenos", description: "Soluciones de energía de respaldo confiables para garantizar la continuidad de sus operaciones críticas.", image: "https://picsum.photos/seed/equipment-4/600/400", hint: "diesel generator" },
+    { name: "Bancos de Condensadores", description: "Equipos para la corrección del factor de potencia, mejorando la eficiencia energética y reduciendo costos.", image: "https://picsum.photos/seed/equipment-5/600/400", hint: "capacitor bank" },
+    { name: "Subestaciones Compactas", description: "Soluciones 'plug and play' que integran transformador, celdas y tableros en un solo gabinete.", image: "https://picsum.photos/seed/equipment-6/600/400", hint: "compact substation" },
 ];
 
 export default function IngenieriaElectricaPage() {
@@ -125,18 +127,27 @@ export default function IngenieriaElectricaPage() {
         <TabsContent value="equipos">
           <Card>
             <CardHeader>
-              <CardTitle className="font-headline flex items-center gap-2"><Wrench />Equipamiento y Tecnología</CardTitle>
-              <CardDescription>Utilizamos herramientas de última generación para diagnóstico y diseño.</CardDescription>
+              <CardTitle className="font-headline flex items-center gap-2"><Wrench />Equipamiento y Productos</CardTitle>
+              <CardDescription>Suministramos una amplia gama de equipos eléctricos de alta calidad para satisfacer las demandas de la industria.</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
-              {equipment.map((item, index) => (
-                 <div key={index} className="flex items-start gap-4 p-4 rounded-lg bg-background">
-                    <CheckCircle className="h-5 w-5 text-green-500 mt-1 flex-shrink-0" />
-                    <div>
-                        <h4 className="font-semibold">{item.name}</h4>
-                        <p className="text-sm text-muted-foreground">{item.use}</p>
-                    </div>
-                </div>
+            <CardContent className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+               {equipment.map((item, index) => (
+                <Card key={index} className="overflow-hidden transition-all hover:shadow-xl flex flex-col">
+                  <Image
+                    src={item.image}
+                    alt={item.name}
+                    width={600}
+                    height={400}
+                    className="w-full h-48 object-cover"
+                    data-ai-hint={item.hint}
+                  />
+                  <CardHeader>
+                    <CardTitle className="font-headline text-lg">{item.name}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex-grow">
+                    <p className="text-sm text-muted-foreground">{item.description}</p>
+                  </CardContent>
+                </Card>
               ))}
             </CardContent>
           </Card>

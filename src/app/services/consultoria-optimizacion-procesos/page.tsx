@@ -69,7 +69,7 @@ export default function ConsultoriaOptimizacionPage() {
             <header className="text-center mb-12">
                 <Cog className="mx-auto h-12 w-12 text-primary" />
                 <h1 className="text-4xl font-extrabold tracking-tighter sm:text-5xl md:text-6xl font-headline mt-4">
-                    Consultoría en Optimización de Procesos
+                    Ahorro y Productividad Energética
                 </h1>
                 <p className="max-w-3xl mx-auto mt-4 text-muted-foreground md:text-xl">
                     Maximizando su Eficiencia Energética y Operativa para asegurar la eficiencia, confiabilidad y sostenibilidad de sus operaciones.

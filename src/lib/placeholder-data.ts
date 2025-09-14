@@ -1,8 +1,8 @@
-import { Cog, Wrench, BarChart, Zap, ShieldCheck, Scissors } from 'lucide-react';
+import { Cog, Wrench, ShieldCheck, Scissors } from 'lucide-react';
 
 export const services = [
   {
-    icon: Zap,
+    icon: Wrench,
     title: 'Ingeniería Eléctrica Avanzada',
     description: 'Ofrecemos soluciones completas de ingeniería eléctrica, incluyendo el diseño de sistemas de potencia, control y automatización. Nuestro equipo se especializa en la modernización de sistemas eléctricos industriales para mejorar la eficiencia energética, la confiabilidad y la seguridad, cumpliendo con las normativas más recientes.',
     slug: 'ingenieria-electrica',
@@ -24,7 +24,7 @@ export const services = [
   },
   {
     icon: Cog,
-    title: 'Consultoría en Optimización de Procesos',
+    title: 'Ahorro y Productividad Energética',
     description: 'Analizamos sus operaciones para identificar cuellos de botella e implementar mejoras que aumenten la productividad y reduzcan los costos operativos.',
     slug: 'consultoria-optimizacion-procesos',
     imageHint: 'industrial process optimization',

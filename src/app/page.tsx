@@ -61,9 +61,9 @@ export default function Home() {
                     </CardHeader>
                     <CardContent>
                       <CardDescription>{service.description.substring(0, 100)}...</CardDescription>
-                       <Button variant="link" className="mt-4 px-0">
+                       <span className="inline-block text-primary underline-offset-4 hover:underline mt-4 px-0">
                           Ver más
-                       </Button>
+                       </span>
                     </CardContent>
                   </Card>
                 </Link>

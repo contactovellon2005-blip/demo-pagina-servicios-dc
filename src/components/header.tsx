@@ -59,18 +59,14 @@ export function Header() {
            <NavigationMenu className="hidden md:flex ml-6 mr-auto">
             <NavigationMenuList>
               <NavigationMenuItem>
-                <Link href="/" legacyBehavior={false} passHref>
-                  <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                    Inicio
-                  </NavigationMenuLink>
-                </Link>
+                <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                  <Link href="/">Inicio</Link>
+                </NavigationMenuLink>
               </NavigationMenuItem>
               <NavigationMenuItem>
-                <Link href="/about" legacyBehavior={false} passHref>
-                  <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                    Nosotros
-                  </NavigationMenuLink>
-                </Link>
+                 <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                  <Link href="/about">Nosotros</Link>
+                </NavigationMenuLink>
               </NavigationMenuItem>
               <NavigationMenuItem>
                 <NavigationMenuTrigger>Unidades de negocio</NavigationMenuTrigger>
@@ -87,25 +83,19 @@ export function Header() {
                 </NavigationMenuContent>
               </NavigationMenuItem>
               <NavigationMenuItem>
-                <Link href="/blog" legacyBehavior={false} passHref>
-                   <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                    Blog
-                  </NavigationMenuLink>
-                </Link>
+                 <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                  <Link href="/blog">Blog</Link>
+                </NavigationMenuLink>
               </NavigationMenuItem>
               <NavigationMenuItem>
-                <Link href="/#clients" legacyBehavior={false} passHref>
-                   <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                    Clientes
-                  </NavigationMenuLink>
-                </Link>
+                 <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                  <Link href="/#clients">Clientes</Link>
+                </NavigationMenuLink>
               </NavigationMenuItem>
                <NavigationMenuItem>
-                <Link href="/contact" legacyBehavior={false} passHref>
-                   <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                    Contacto
-                  </NavigationMenuLink>
-                </Link>
+                 <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                  <Link href="/contact">Contacto</Link>
+                </NavigationMenuLink>
               </NavigationMenuItem>
             </NavigationMenuList>
           </NavigationMenu>

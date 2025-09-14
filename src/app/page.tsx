@@ -6,6 +6,7 @@ import { ClientShowcase } from "@/components/client-showcase";
 import { services } from "@/lib/placeholder-data";
 import { Summarizer } from "@/components/summarizer";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Home() {
   return (
@@ -44,21 +45,26 @@ export default function Home() {
                 </p>
               </div>
             </div>
-            <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:max-w-none lg:grid-cols-4 mt-12">
-              {services.map((service) => (
-                <Link key={service.title} href={`/services/${service.slug}`} className="flex">
-                  <Card className="h-full flex flex-col transition-all hover:shadow-xl hover:-translate-y-2 w-full">
-                    <CardHeader className="items-center">
-                      <div className="bg-accent/10 p-4 rounded-full">
-                        <service.icon className="h-8 w-8 text-accent" />
-                      </div>
-                      <CardTitle className="text-center font-headline mt-4">{service.title}</CardTitle>
+            <div className="mx-auto grid max-w-5xl items-stretch gap-8 sm:grid-cols-2 md:gap-12 lg:max-w-none lg:grid-cols-4 mt-12">
+              {services.map((service, index) => (
+                <Link key={service.title} href={`/services/${service.slug}`} className="group block">
+                  <Card className="h-full w-full overflow-hidden transition-all duration-300 group-hover:shadow-xl group-hover:-translate-y-2">
+                    <Image
+                        alt={service.title}
+                        className="aspect-[4/3] w-full object-cover transition-all duration-300 group-hover:scale-105"
+                        height="300"
+                        src={`https://picsum.photos/seed/service-${index + 1}/400/300`}
+                        width="400"
+                        data-ai-hint={service.imageHint}
+                      />
+                    <CardHeader>
+                      <CardTitle className="font-headline text-lg">{service.title}</CardTitle>
                     </CardHeader>
-                    <CardContent className="flex-grow flex flex-col justify-between pt-0">
-                      <CardDescription className="text-center mb-4">{service.description.substring(0, 100)}...</CardDescription>
-                       <div>
-                        <Summarizer text={service.description} />
-                       </div>
+                    <CardContent>
+                      <CardDescription>{service.description.substring(0, 100)}...</CardDescription>
+                       <Button variant="link" className="mt-4 px-0">
+                          Ver más
+                       </Button>
                     </CardContent>
                   </Card>
                 </Link>

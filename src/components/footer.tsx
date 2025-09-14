@@ -16,7 +16,7 @@ export function Footer() {
             <h4 className="font-semibold font-headline text-lg">Contacto</h4>
             <div className="flex items-start gap-3">
               <MapPin className="h-5 w-5 mt-1 text-primary flex-shrink-0" />
-              <p className="text-sm text-muted-foreground">Av. la Mar Nro. 227 Coo. 27 de Abril -Ate-Lima</p>
+              <p className="text-sm text-muted-foreground">Av. la Mar Nro. 226 -Ate-Lima</p>
             </div>
             <div className="flex items-center gap-3">
               <Phone className="h-5 w-5 text-primary flex-shrink-0" />

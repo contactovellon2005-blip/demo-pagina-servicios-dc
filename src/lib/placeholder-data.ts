@@ -1,4 +1,4 @@
-import { Cog, Wrench, BarChart, Zap } from 'lucide-react';
+import { Cog, Wrench, BarChart, Zap, ShieldCheck } from 'lucide-react';
 
 export const services = [
   {
@@ -9,11 +9,11 @@ export const services = [
     imageHint: 'electrical engineering',
   },
   {
-    icon: Cog,
-    title: 'Ingeniería Mecánica Avanzada',
-    description: 'Nuestro equipo ofrece soluciones de ingeniería mecánica de primer nivel, desde el diseño conceptual hasta el análisis detallado y la creación de prototipos. Aprovechamos software y metodologías de vanguardia para ofrecer sistemas mecánicos robustos y eficientes adaptados a sus necesidades industriales específicas. Esto incluye análisis de elementos finitos, dinámica de fluidos computacional y modelado térmico para garantizar un rendimiento y una fiabilidad óptimos.',
-    slug: 'ingenieria-mecanica',
-    imageHint: 'mechanical gear',
+    icon: ShieldCheck,
+    title: 'Ingeniería Contraincendios',
+    description: 'Diseñamos e implementamos sistemas de detección y extinción de incendios basados en normativas NFPA. Nuestras soluciones protegen vidas, activos y garantizan la continuidad de su negocio mediante tecnología de vanguardia y un enfoque integral de seguridad.',
+    slug: 'ingenieria-contraincendios',
+    imageHint: 'fire safety system',
   },
   {
     icon: Wrench,

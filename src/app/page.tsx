@@ -4,7 +4,6 @@ import { HeroAnimation } from "@/components/hero-animation";
 import { ServiceRecommender } from "@/components/service-recommender";
 import { ClientShowcase } from "@/components/client-showcase";
 import { services } from "@/lib/placeholder-data";
-import { Summarizer } from "@/components/summarizer";
 import Link from "next/link";
 import Image from "next/image";
 

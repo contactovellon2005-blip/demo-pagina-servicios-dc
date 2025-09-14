@@ -17,7 +17,7 @@ const WhatsAppIcon = () => (
 
 
 export function WhatsAppButton() {
-  const phoneNumber = '5211234567890'; // TODO: Reemplaza con tu número de WhatsApp
+  const phoneNumber = '51966252266';
   const message = 'Hola, estoy interesado en sus servicios y me gustaría obtener más información.';
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 

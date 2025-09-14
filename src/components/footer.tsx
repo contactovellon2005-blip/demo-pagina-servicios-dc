@@ -65,7 +65,7 @@ export function Footer() {
         </div>
         <div className="border-t pt-6 flex flex-col items-center justify-center">
             <p className="text-sm text-muted-foreground">
-                © 2025 Todos los derechos reservados.
+                © {currentYear} Todos los derechos reservados.
             </p>
         </div>
       </div>

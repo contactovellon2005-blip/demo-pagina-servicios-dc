@@ -17,16 +17,6 @@ const consultingServices = [
         ]
     },
     {
-        title: "Estudios Eléctricos y de Potencia Especializados",
-        description: "Desarrollamos análisis basados en simulaciones estáticas y dinámicas para optimizar el rendimiento y la estabilidad de sus sistemas.",
-        details: [
-            "Estudios de flujo de carga, cortocircuito, y estabilidad.",
-            "Coordinación de protecciones, calidad de energía y arco eléctrico.",
-            "Uso de software de vanguardia como ETAP, MATLAB y DIgSILENT.",
-            "Optimización de diseños con DIRED-CAD para reducir costos."
-        ]
-    },
-    {
         title: "Optimización de Operación y Mantenimiento",
         description: "Ofrecemos consultoría para un futuro más eficiente y eco-responsable, extendiendo la vida útil de sus equipos.",
         details: [
@@ -34,6 +24,16 @@ const consultingServices = [
             "Cumplimiento normativo del Esquema de Rechazo Automático de Carga (ERACMF).",
             "Mantenimiento preventivo y predictivo 24/7/365.",
             "Regeneración de aceite dieléctrico en transformadores."
+        ]
+    },
+    {
+        title: "Estudios Eléctricos y de Potencia Especializados",
+        description: "Desarrollamos análisis basados en simulaciones estáticas y dinámicas para optimizar el rendimiento y la estabilidad de sus sistemas.",
+        details: [
+            "Estudios de flujo de carga, cortocircuito, y estabilidad.",
+            "Coordinación de protecciones, calidad de energía y arco eléctrico.",
+            "Uso de software de vanguardia como ETAP, MATLAB y DIgSILENT.",
+            "Optimización de diseños con DIRED-CAD para reducir costos."
         ]
     },
     {
@@ -117,7 +117,7 @@ export default function ConsultoriaOptimizacionPage() {
                                     {service.details.map((detail, i) => (
                                         <li key={i} className="flex items-start gap-3">
                                             <CheckCircle className="h-5 w-5 text-green-500 mt-1 flex-shrink-0" />
-                                            <span className="text-sm text-muted-foreground">{detail}</span>
+                                            <span className="text-sm text-muted-foreground">{formatText(detail)}</span>
                                         </li>
                                     ))}
                                 </ul>

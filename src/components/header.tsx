@@ -23,7 +23,6 @@ export function Header() {
   const navLinks = [
     { href: "/", label: "Inicio" },
     { href: "/about", label: "Nosotros" },
-    // Unidades de negocio se manejará con NavigationMenu
     { href: "/blog", label: "Blog" },
     { href: "/#clients", label: "Clientes" },
     { href: "/contact", label: "Contacto" },

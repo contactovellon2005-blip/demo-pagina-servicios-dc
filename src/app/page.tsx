@@ -46,8 +46,8 @@ export default function Home() {
             </div>
             <div className="mx-auto grid max-w-5xl items-stretch gap-8 sm:grid-cols-2 md:gap-12 lg:max-w-none lg:grid-cols-4 mt-12">
               {services.map((service, index) => (
-                <Link key={service.title} href={`/services/${service.slug}`} className="group block">
-                  <Card className="h-full w-full overflow-hidden transition-all duration-300 group-hover:shadow-xl group-hover:-translate-y-2">
+                <Card key={service.title} className="h-full w-full overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2 group">
+                  <Link href={`/services/${service.slug}`} className="block h-full">
                     <Image
                         alt={service.title}
                         className="aspect-[4/3] w-full object-cover transition-all duration-300 group-hover:scale-105"
@@ -61,12 +61,12 @@ export default function Home() {
                     </CardHeader>
                     <CardContent>
                       <CardDescription>{service.description.substring(0, 100)}...</CardDescription>
-                       <span className="inline-block text-primary underline-offset-4 hover:underline mt-4 px-0">
+                       <span className="inline-block text-primary underline-offset-4 group-hover:underline mt-4 px-0">
                           Ver más
                        </span>
                     </CardContent>
-                  </Card>
-                </Link>
+                  </Link>
+                </Card>
               ))}
             </div>
           </div>

@@ -43,7 +43,7 @@ export default function AboutPage() {
   return (
     <div className="flex flex-col min-h-[100dvh]">
       <main className="flex-1">
-        <section className="relative w-full h-[50vh] min-h-[400px] flex items-center justify-center text-center text-white">
+        <section className="relative w-full h-[50vh] min-h-[400px] flex items-center justify-center text-center text-primary-foreground">
           <Image
             src="https://picsum.photos/seed/about-hero/1200/600"
             alt="Nuestro equipo"

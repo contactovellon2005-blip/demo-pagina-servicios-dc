@@ -23,7 +23,7 @@ export function Header() {
   const navLinks = [
     { href: "/", label: "Inicio" },
     { href: "/about", label: "Nosotros" },
-    // Servicios se manejará con NavigationMenu
+    // Unidades de negocio se manejará con NavigationMenu
     { href: "/blog", label: "Blog" },
     { href: "/#clients", label: "Clientes" },
     { href: "/contact", label: "Contacto" },
@@ -58,7 +58,7 @@ export function Header() {
                 </Link>
               </NavigationMenuItem>
               <NavigationMenuItem>
-                <NavigationMenuTrigger>Servicios</NavigationMenuTrigger>
+                <NavigationMenuTrigger>Unidades de negocio</NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <ul className="flex flex-col w-[300px] gap-1 p-3">
                     {services.map((service) => (
@@ -121,7 +121,7 @@ export function Header() {
                     </Link>
                   ))}
                    <div className="pl-4">
-                     <p className="text-sm font-medium text-muted-foreground">Servicios</p>
+                     <p className="text-sm font-medium text-muted-foreground">Unidades de negocio</p>
                      <div className="flex flex-col space-y-2 mt-2">
                         {services.map((service) => (
                             <Link

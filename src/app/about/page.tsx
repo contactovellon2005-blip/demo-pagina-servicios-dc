@@ -56,7 +56,7 @@ export default function AboutPage() {
             <h1 className="text-4xl font-extrabold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl font-headline drop-shadow-lg">
               Sobre Nosotros
             </h1>
-            <p className="max-w-[700px] mx-auto text-lg text-primary-foreground/90 md:text-xl drop-shadow-md mt-4">
+            <p className="max-w-[700px] mx-auto text-lg md:text-xl drop-shadow-md mt-4">
               Comprometidos con la excelencia y la innovación en cada proyecto.
             </p>
           </div>

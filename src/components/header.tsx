@@ -32,7 +32,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="bg-muted/50 text-muted-foreground">
-        <div className="container hidden h-10 items-center justify-end gap-6 text-sm md:flex">
+        <div className="container hidden h-10 items-center justify-start gap-6 text-sm md:flex">
           <div className="flex items-center gap-2">
             <Phone className="h-4 w-4" />
             <span>+51 966 252 266</span>

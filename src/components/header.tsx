@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { Menu } from "lucide-react";
+import { Menu, Phone, Mail, Clock } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
 import { Logo } from "./logo";
 import {
@@ -31,6 +31,22 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="bg-muted/50 text-muted-foreground">
+        <div className="container hidden h-10 items-center justify-end gap-6 text-sm md:flex">
+          <div className="flex items-center gap-2">
+            <Phone className="h-4 w-4" />
+            <span>+51 966 252 266</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Mail className="h-4 w-4" />
+            <span>ventas@corporacion-dc.com</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Clock className="h-4 w-4" />
+            <span>Lun-Vie: 8:00 a.m. - 6:00 p.m.</span>
+          </div>
+        </div>
+      </div>
       <div className="container flex h-14 items-center">
         <div className="mr-4 flex items-center">
           <Link href="/" className="flex items-center space-x-2">

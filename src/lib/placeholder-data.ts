@@ -23,11 +23,11 @@ export const services = [
     imageHint: 'laser cutting metal',
   },
   {
-    icon: Wrench,
-    title: 'Montaje Electromecánico',
-    description: 'Nos especializamos en servicios y equipamientos electromecánicos, ofreciendo soluciones integrales para sus proyectos, desde el diseño hasta la puesta en marcha.',
-    slug: 'montaje-electromecanico',
-    imageHint: 'electromechanical assembly',
+    icon: Cog,
+    title: 'Consultoría en Optimización de Procesos',
+    description: 'Analizamos sus operaciones para identificar cuellos de botella e implementar mejoras que aumenten la productividad y reduzcan los costos operativos.',
+    slug: 'consultoria-optimizacion-procesos',
+    imageHint: 'industrial process optimization',
   },
 ];
 

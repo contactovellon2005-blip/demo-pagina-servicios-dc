@@ -6,12 +6,24 @@ import { Button } from "@/components/ui/button";
 import { Menu } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
 import { Logo } from "./logo";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu";
+import { services } from "@/lib/placeholder-data";
+import { cn } from "@/lib/utils";
+import React from "react";
 
 export function Header() {
   const navLinks = [
     { href: "/", label: "Inicio" },
     { href: "/about", label: "Nosotros" },
-    { href: "/#services", label: "Servicios" },
+    // Servicios se manejará con NavigationMenu
     { href: "/#recommender", label: "Recomendador IA" },
     { href: "/#clients", label: "Clientes" },
     { href: "/contact", label: "Contacto" },
@@ -32,17 +44,61 @@ export function Header() {
           </Link>
         </div>
         <div className="flex flex-1 items-center justify-end space-x-2">
-           <nav className="hidden md:flex items-center space-x-6 text-sm font-medium ml-6 mr-auto">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="transition-colors hover:text-primary"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+           <NavigationMenu className="hidden md:flex ml-6 mr-auto">
+            <NavigationMenuList>
+               <NavigationMenuItem>
+                <Link href="/" legacyBehavior passHref>
+                  <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                    Inicio
+                  </NavigationMenuLink>
+                </Link>
+              </NavigationMenuItem>
+               <NavigationMenuItem>
+                <Link href="/about" legacyBehavior passHref>
+                  <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                    Nosotros
+                  </NavigationMenuLink>
+                </Link>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <NavigationMenuTrigger>Servicios</NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
+                    {services.map((service) => (
+                      <ListItem
+                        key={service.title}
+                        title={service.title}
+                        href={`/services/${service.slug}`}
+                      >
+                        {service.description.substring(0, 80)}...
+                      </ListItem>
+                    ))}
+                  </ul>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+               <NavigationMenuItem>
+                <Link href="/#recommender" legacyBehavior passHref>
+                  <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                    Recomendador IA
+                  </NavigationMenuLink>
+                </Link>
+              </NavigationMenuItem>
+               <NavigationMenuItem>
+                <Link href="/#clients" legacyBehavior passHref>
+                  <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                    Clientes
+                  </NavigationMenuLink>
+                </Link>
+              </NavigationMenuItem>
+               <NavigationMenuItem>
+                <Link href="/contact" legacyBehavior passHref>
+                  <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                    Contacto
+                  </NavigationMenuLink>
+                </Link>
+              </NavigationMenuItem>
+            </NavigationMenuList>
+          </NavigationMenu>
           <div className="md:hidden">
             <Sheet>
               <SheetTrigger asChild>
@@ -69,6 +125,20 @@ export function Header() {
                       {link.label}
                     </Link>
                   ))}
+                   <div className="pl-4">
+                     <p className="text-sm font-medium text-muted-foreground">Servicios</p>
+                     <div className="flex flex-col space-y-2 mt-2">
+                        {services.map((service) => (
+                            <Link
+                            key={service.slug}
+                            href={`/services/${service.slug}`}
+                            className="text-sm transition-colors hover:text-primary"
+                            >
+                            {service.title}
+                            </Link>
+                        ))}
+                     </div>
+                   </div>
                 </div>
               </SheetContent>
             </Sheet>
@@ -79,3 +149,29 @@ export function Header() {
     </header>
   );
 }
+
+const ListItem = React.forwardRef<
+  React.ElementRef<"a">,
+  React.ComponentPropsWithoutRef<"a">
+>(({ className, title, children, ...props }, ref) => {
+  return (
+    <li>
+      <NavigationMenuLink asChild>
+        <a
+          ref={ref}
+          className={cn(
+            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
+            className
+          )}
+          {...props}
+        >
+          <div className="text-sm font-medium leading-none">{title}</div>
+          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+            {children}
+          </p>
+        </a>
+      </NavigationMenuLink>
+    </li>
+  );
+});
+ListItem.displayName = "ListItem";

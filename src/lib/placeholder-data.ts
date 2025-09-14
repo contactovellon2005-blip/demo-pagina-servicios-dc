@@ -23,11 +23,11 @@ export const services = [
     imageHint: 'laser cutting metal',
   },
   {
-    icon: Cog,
-    title: 'Consultoría en Optimización de Procesos',
-    description: 'Nuestros expertos analizan sus flujos de trabajo operativos y de fabricación actuales para identificar cuellos de botella y áreas de mejora. Utilizando metodologías como Lean Six Sigma y análisis de datos, desarrollamos estrategias para optimizar sus procesos, aumentar el rendimiento y reducir el desperdicio. Proporcionamos un informe completo y una hoja de ruta para la implementación.',
-    slug: 'optimizacion-procesos',
-    imageHint: 'process optimization',
+    icon: Wrench,
+    title: 'Montaje Electromecánico',
+    description: 'Nos especializamos en servicios y equipamientos electromecánicos, ofreciendo soluciones integrales para sus proyectos, desde el diseño hasta la puesta en marcha.',
+    slug: 'montaje-electromecanico',
+    imageHint: 'electromechanical assembly',
   },
 ];
 

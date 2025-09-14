@@ -38,7 +38,7 @@ export function Summarizer({ text }: { text: string }) {
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>
-        <Button variant="link" className="mt-4 mx-auto">
+        <Button variant="link" className="mt-4 mx-auto" onClick={(e) => e.stopPropagation()}>
           Ver Detalles y Resumen
         </Button>
       </DialogTrigger>

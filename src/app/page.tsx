@@ -46,18 +46,22 @@ export default function Home() {
             </div>
             <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:max-w-none lg:grid-cols-5 mt-12">
               {services.map((service) => (
-                <Card key={service.title} className="h-full flex flex-col transition-all hover:shadow-xl hover:-translate-y-2">
-                  <CardHeader className="items-center">
-                    <div className="bg-accent/10 p-4 rounded-full">
-                      <service.icon className="h-8 w-8 text-accent" />
-                    </div>
-                    <CardTitle className="text-center font-headline mt-4">{service.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="flex-grow flex flex-col justify-between pt-0">
-                    <CardDescription className="text-center mb-4">{service.description.substring(0, 100)}...</CardDescription>
-                    <Summarizer text={service.description} />
-                  </CardContent>
-                </Card>
+                <Link key={service.title} href={`/services/${service.slug}`} className="flex">
+                  <Card className="h-full flex flex-col transition-all hover:shadow-xl hover:-translate-y-2 w-full">
+                    <CardHeader className="items-center">
+                      <div className="bg-accent/10 p-4 rounded-full">
+                        <service.icon className="h-8 w-8 text-accent" />
+                      </div>
+                      <CardTitle className="text-center font-headline mt-4">{service.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex-grow flex flex-col justify-between pt-0">
+                      <CardDescription className="text-center mb-4">{service.description.substring(0, 100)}...</CardDescription>
+                       <div>
+                        <Summarizer text={service.description} />
+                       </div>
+                    </CardContent>
+                  </Card>
+                </Link>
               ))}
             </div>
           </div>

@@ -1,4 +1,4 @@
-import { Cog, Bot, Wrench, BarChart, Zap } from 'lucide-react';
+import { Cog, Wrench, BarChart, Zap } from 'lucide-react';
 
 export const services = [
   {
@@ -6,12 +6,6 @@ export const services = [
     title: 'Ingeniería Mecánica Avanzada',
     description: 'Nuestro equipo ofrece soluciones de ingeniería mecánica de primer nivel, desde el diseño conceptual hasta el análisis detallado y la creación de prototipos. Aprovechamos software y metodologías de vanguardia para ofrecer sistemas mecánicos robustos y eficientes adaptados a sus necesidades industriales específicas. Esto incluye análisis de elementos finitos, dinámica de fluidos computacional y modelado térmico para garantizar un rendimiento y una fiabilidad óptimos.',
     slug: 'ingenieria-mecanica',
-  },
-  {
-    icon: Bot,
-    title: 'Integración de IA y Automatización',
-    description: 'Nos especializamos en la integración de inteligencia artificial y automatización en procesos industriales existentes. Nuestras soluciones mejoran la productividad, reducen los costos operativos y aumentan la seguridad. Desde la automatización de procesos robóticos (RPA) hasta modelos de aprendizaje automático para el mantenimiento predictivo, lo ayudamos a construir la fábrica inteligente del futuro, garantizando una transición fluida y un soporte continuo.',
-    slug: 'ia-automatizacion',
   },
   {
     icon: Wrench,

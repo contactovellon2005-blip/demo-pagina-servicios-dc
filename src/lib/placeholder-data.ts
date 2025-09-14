@@ -9,6 +9,13 @@ export const services = [
     imageHint: 'electrical engineering',
   },
   {
+    icon: Cog,
+    title: 'Ahorro y Productividad Energética',
+    description: 'Analizamos sus operaciones para identificar cuellos de botella e implementar mejoras que aumenten la productividad y reduzcan los costos operativos.',
+    slug: 'consultoria-optimizacion-procesos',
+    imageHint: 'industrial process optimization',
+  },
+  {
     icon: ShieldCheck,
     title: 'Ingeniería Contraincendios',
     description: 'Diseñamos e implementamos sistemas de detección y extinción de incendios basados en normativas NFPA. Nuestras soluciones protegen vidas, activos y garantizan la continuidad de su negocio mediante tecnología de vanguardia y un enfoque integral de seguridad.',
@@ -21,13 +28,6 @@ export const services = [
     description: 'Servicio de corte láser de planchas metálicas con tecnología de vanguardia para garantizar acabados de alta calidad y precisión milimétrica. Ideal para la fabricación de piezas y componentes industriales.',
     slug: 'corte-laser-plancha',
     imageHint: 'laser cutting metal',
-  },
-  {
-    icon: Cog,
-    title: 'Ahorro y Productividad Energética',
-    description: 'Analizamos sus operaciones para identificar cuellos de botella e implementar mejoras que aumenten la productividad y reduzcan los costos operativos.',
-    slug: 'consultoria-optimizacion-procesos',
-    imageHint: 'industrial process optimization',
   },
 ];
 

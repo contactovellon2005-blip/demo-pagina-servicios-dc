@@ -24,7 +24,7 @@ export function Header() {
     { href: "/", label: "Inicio" },
     { href: "/about", label: "Nosotros" },
     // Servicios se manejará con NavigationMenu
-    { href: "/#recommender", label: "Recomendador IA" },
+    { href: "/blog", label: "Blog" },
     { href: "/#clients", label: "Clientes" },
     { href: "/contact", label: "Contacto" },
   ];
@@ -72,9 +72,9 @@ export function Header() {
                 </NavigationMenuContent>
               </NavigationMenuItem>
                <NavigationMenuItem>
-                <Link href="/#recommender" legacyBehavior passHref>
+                <Link href="/blog" legacyBehavior passHref>
                   <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                    Recomendador IA
+                    Blog
                   </NavigationMenuLink>
                 </Link>
               </NavigationMenuItem>
@@ -148,7 +148,7 @@ export function Header() {
 const ListItem = React.forwardRef<
   React.ElementRef<"a">,
   React.ComponentPropsWithoutRef<"a">
->(({ className, title, children, ...props }, ref) => {
+>(({ className, title, ...props }, ref) => {
   return (
     <li>
       <NavigationMenuLink asChild>

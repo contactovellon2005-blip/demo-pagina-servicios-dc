@@ -1,4 +1,4 @@
-import { Cog, Bot, Wrench, BarChart } from 'lucide-react';
+import { Cog, Bot, Wrench, BarChart, Zap } from 'lucide-react';
 
 export const services = [
   {
@@ -18,6 +18,12 @@ export const services = [
     title: 'Herramental y Fabricación a Medida',
     description: 'Servicios Industriales DC ofrece servicios de fabricación y herramental a medida. Diseñamos y fabricamos plantillas, accesorios y componentes personalizados con alta precisión y materiales de calidad. Nuestro taller de última generación está equipado para mecanizado CNC, impresión 3D y fabricación de metales, lo que nos permite producir piezas que cumplen con las especificaciones más exigentes para cualquier industria.',
     slug: 'herramental-medida',
+  },
+  {
+    icon: Zap,
+    title: 'Ingeniería Eléctrica Avanzada',
+    description: 'Ofrecemos soluciones completas de ingeniería eléctrica, incluyendo el diseño de sistemas de potencia, control y automatización. Nuestro equipo se especializa en la modernización de sistemas eléctricos industriales para mejorar la eficiencia energética, la confiabilidad y la seguridad, cumpliendo con las normativas más recientes.',
+    slug: 'ingenieria-electrica',
   },
   {
     icon: BarChart,

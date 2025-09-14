@@ -44,7 +44,7 @@ export default function Home() {
                 </p>
               </div>
             </div>
-            <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:max-w-none lg:grid-cols-4 mt-12">
+            <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:max-w-none lg:grid-cols-5 mt-12">
               {services.map((service) => (
                 <Card key={service.title} className="h-full flex flex-col transition-all hover:shadow-xl hover:-translate-y-2">
                   <CardHeader className="items-center">

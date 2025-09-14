@@ -10,7 +10,7 @@ export function Footer() {
   return (
     <footer className="border-t bg-card text-card-foreground">
       <div className="container py-8">
-        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-4 mb-8">
+        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3 mb-8">
           
           <div className="space-y-3">
             <h4 className="font-semibold font-headline text-lg">Contacto</h4>
@@ -25,17 +25,6 @@ export function Footer() {
             <div className="flex items-center gap-3">
               <Mail className="h-5 w-5 text-primary flex-shrink-0" />
               <p className="text-sm text-muted-foreground">ventas@corporacion-dc.com</p>
-            </div>
-             <div className="flex items-center gap-4 mt-8">
-              <Link href="#" aria-label="Facebook" className="text-muted-foreground hover:text-primary transition-colors">
-                <Facebook className="h-6 w-6" />
-              </Link>
-              <Link href="#" aria-label="LinkedIn" className="text-muted-foreground hover:text-primary transition-colors">
-                <Linkedin className="h-6 w-6" />
-              </Link>
-              <Link href="#" aria-label="YouTube" className="text-muted-foreground hover:text-primary transition-colors">
-                <Youtube className="h-6 w-6" />
-              </Link>
             </div>
           </div>
           
@@ -54,14 +43,19 @@ export function Footer() {
              </div>
           </div>
 
-          <div className="space-y-3 md:col-span-2">
-            <h4 className="font-semibold font-headline text-lg">Sobre Nosotros</h4>
-             <p className="text-sm text-muted-foreground">
-                SERVICIOS INDUSTRIALES DC es una empresa líder en soluciones de ingeniería, comprometida con la innovación, la calidad y la satisfacción del cliente.
-            </p>
-            <Link href="/about" className="text-sm text-primary hover:underline">
-                Conoce más
-            </Link>
+          <div className="space-y-3">
+            <h4 className="font-semibold font-headline text-lg">Síguenos</h4>
+             <div className="flex items-center gap-4">
+              <Link href="#" aria-label="Facebook" className="text-muted-foreground hover:text-primary transition-colors">
+                <Facebook className="h-6 w-6" />
+              </Link>
+              <Link href="#" aria-label="LinkedIn" className="text-muted-foreground hover:text-primary transition-colors">
+                <Linkedin className="h-6 w-6" />
+              </Link>
+              <Link href="#" aria-label="YouTube" className="text-muted-foreground hover:text-primary transition-colors">
+                <Youtube className="h-6 w-6" />
+              </Link>
+            </div>
           </div>
 
         </div>

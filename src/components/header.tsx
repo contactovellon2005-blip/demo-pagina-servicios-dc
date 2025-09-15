@@ -16,7 +16,6 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { services } from "@/lib/placeholder-data";
-import { cn } from "@/lib/utils";
 import React from "react";
 
 export function Header() {
@@ -56,49 +55,63 @@ export function Header() {
           </Link>
         </div>
         <div className="flex flex-1 items-center justify-end space-x-2">
-          <NavigationMenu className="hidden md:flex ml-6 mr-auto">
-            <NavigationMenuList>
-              <NavigationMenuItem>
-                <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-                  <Link href="/">Inicio</Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-              <NavigationMenuItem>
-                 <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-                   <Link href="/about">Nosotros</Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-              <NavigationMenuItem>
-                <NavigationMenuTrigger>Unidades de negocio</NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <ul className="flex flex-col w-[300px] gap-1 p-3">
-                    {services.map((service) => (
-                      <ListItem
-                        key={service.title}
-                        href={`/services/${service.slug}`}
-                        title={service.title}
-                      />
-                    ))}
-                  </ul>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-              <NavigationMenuItem>
-                 <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-                   <Link href="/blog">Blog</Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-              <NavigationMenuItem>
-                 <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-                   <Link href="/#clients">Clientes</Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-              <NavigationMenuItem>
-                 <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-                   <Link href="/contact">Contacto</Link>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            </NavigationMenuList>
-          </NavigationMenu>
+          <nav className="hidden md:flex ml-6 mr-auto">
+            <NavigationMenu>
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <Link href="/" legacyBehavior passHref>
+                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                      Inicio
+                    </NavigationMenuLink>
+                  </Link>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <Link href="/about" legacyBehavior passHref>
+                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                      Nosotros
+                    </NavigationMenuLink>
+                  </Link>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger>Unidades de negocio</NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid w-[400px] gap-3 p-4 md:w-[500px]">
+                      {services.map((service) => (
+                        <li key={service.title}>
+                           <Link href={`/services/${service.slug}`} legacyBehavior passHref>
+                             <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                              {service.title}
+                            </NavigationMenuLink>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <Link href="/blog" legacyBehavior passHref>
+                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                      Blog
+                    </NavigationMenuLink>
+                  </Link>
+                </NavigationMenuItem>
+                 <NavigationMenuItem>
+                  <Link href="/#clients" legacyBehavior passHref>
+                    <NavigationMenuLink className={navigationMenu_triggerStyle()}>
+                      Clientes
+                    </NavigationMenuLink>
+                  </Link>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <Link href="/contact" legacyBehavior passHref>
+                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                      Contacto
+                    </NavigationMenuLink>
+                  </Link>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+          </nav>
           <div className="md:hidden">
             <Sheet>
               <SheetTrigger asChild>
@@ -150,26 +163,4 @@ export function Header() {
   );
 }
 
-const ListItem = React.forwardRef<
-  React.ElementRef<"a">,
-  React.ComponentPropsWithoutRef<"a">
->(({ className, title, href, ...props }, ref) => {
-  return (
-    <li>
-      <NavigationMenuLink asChild>
-        <Link
-          href={href!}
-          ref={ref}
-          className={cn(
-            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
-            className
-          )}
-          {...props}
-        >
-          <div className="text-sm font-medium leading-none">{title}</div>
-        </Link>
-      </NavigationMenuLink>
-    </li>
-  );
-});
-ListItem.displayName = "ListItem";
+const navigationMenu_triggerStyle = navigationMenuTriggerStyle;

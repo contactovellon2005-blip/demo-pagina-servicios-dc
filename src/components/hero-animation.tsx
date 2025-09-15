@@ -7,7 +7,10 @@ import { useTheme } from 'next-themes';
 export const HeroAnimation: React.FC = () => {
   const mountRef = useRef<HTMLDivElement>(null);
   const { resolvedTheme } = useTheme();
+  const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
   const sceneRef = useRef<THREE.Scene | null>(null);
+  const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
+  const animationFrameId = useRef<number | null>(null);
 
   const colors = useMemo(() => ({
     light: new THREE.Color(0x1A237E), // Deep Navy Blue
@@ -19,27 +22,26 @@ export const HeroAnimation: React.FC = () => {
 
     const currentMount = mountRef.current;
     
-    // Initialize scene only once
+    // Solo inicializar una vez
     if (!sceneRef.current) {
-        sceneRef.current = new THREE.Scene();
-        const scene = sceneRef.current;
+        const scene = new THREE.Scene();
+        sceneRef.current = scene;
 
-        // Camera
         const camera = new THREE.PerspectiveCamera(75, currentMount.clientWidth / currentMount.clientHeight, 0.1, 1000);
         camera.position.z = 5;
+        cameraRef.current = camera;
 
-        // Renderer
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
         renderer.setSize(currentMount.clientWidth, currentMount.clientHeight);
         renderer.setPixelRatio(window.devicePixelRatio);
+        rendererRef.current = renderer;
         currentMount.appendChild(renderer.domElement);
 
-        // Particles
         const particlesGeometry = new THREE.BufferGeometry();
         const particlesCount = 5000;
         const posArray = new Float32Array(particlesCount * 3);
         for (let i = 0; i < particlesCount * 3; i++) {
-        posArray[i] = (Math.random() - 0.5) * 10;
+            posArray[i] = (Math.random() - 0.5) * 10;
         }
         particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
         
@@ -51,24 +53,14 @@ export const HeroAnimation: React.FC = () => {
         const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
         scene.add(particlesMesh);
 
-        // Handle Resize
-        const handleResize = () => {
-            renderer.setSize(currentMount.clientWidth, currentMount.clientHeight);
-            camera.aspect = currentMount.clientWidth / currentMount.clientHeight;
-            camera.updateProjectionMatrix();
-        };
-        window.addEventListener('resize', handleResize);
-
-        // Mouse movement
         let mouseX = 0;
         let mouseY = 0;
         const handleMouseMove = (event: MouseEvent) => {
             mouseX = (event.clientX / window.innerWidth) * 2 - 1;
             mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
-        }
+        };
         document.addEventListener('mousemove', handleMouseMove);
 
-        // Animation
         const clock = new THREE.Clock();
         const animate = () => {
             const elapsedTime = clock.getElapsedTime();
@@ -76,33 +68,62 @@ export const HeroAnimation: React.FC = () => {
             particlesMesh.rotation.y = elapsedTime * 0.1;
             particlesMesh.rotation.x = elapsedTime * 0.05;
 
-            // Parallax effect
-            const targetX = mouseX * 0.5;
-            const targetY = mouseY * 0.5;
-            camera.position.x += (targetX - camera.position.x) * 0.05;
-            camera.position.y += (targetY - camera.position.y) * 0.05;
-            camera.lookAt(scene.position);
+            if (cameraRef.current) {
+                const targetX = mouseX * 0.5;
+                const targetY = mouseY * 0.5;
+                cameraRef.current.position.x += (targetX - cameraRef.current.position.x) * 0.05;
+                cameraRef.current.position.y += (targetY - cameraRef.current.position.y) * 0.05;
+                cameraRef.current.lookAt(scene.position);
+            }
 
-            renderer.render(scene, camera);
-            requestAnimationFrame(animate);
+            if (rendererRef.current && cameraRef.current) {
+                rendererRef.current.render(scene, cameraRef.current);
+            }
+            animationFrameId.current = requestAnimationFrame(animate);
         };
         animate();
 
+        // Limpieza al desmontar
         return () => {
-            window.removeEventListener('resize', handleResize);
             document.removeEventListener('mousemove', handleMouseMove);
-            if (currentMount && renderer.domElement) {
-                currentMount.removeChild(renderer.domElement);
+            if (animationFrameId.current) {
+                cancelAnimationFrame(animationFrameId.current);
             }
+            if (currentMount && rendererRef.current?.domElement) {
+                try {
+                  currentMount.removeChild(rendererRef.current.domElement);
+                } catch (e) {
+                  // Elemento ya no existe en el DOM
+                }
+            }
+            rendererRef.current?.dispose();
         };
     }
   }, []);
 
+  useEffect(() => {
+    // Ajustar tamaño del canvas en redimensionamiento
+    const handleResize = () => {
+      if (rendererRef.current && cameraRef.current && mountRef.current) {
+        rendererRef.current.setSize(mountRef.current.clientWidth, mountRef.current.clientHeight);
+        cameraRef.current.aspect = mountRef.current.clientWidth / mountRef.current.clientHeight;
+        cameraRef.current.updateProjectionMatrix();
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+    handleResize(); // Ajustar tamaño inicial
+
+    return () => {
+        window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
    useEffect(() => {
     if (sceneRef.current) {
-        const particleSystem = sceneRef.current.children.find(child => child instanceof THREE.Points);
+        const particleSystem = sceneRef.current.children.find(child => child instanceof THREE.Points) as THREE.Points<THREE.BufferGeometry, THREE.PointsMaterial> | undefined;
         if (particleSystem) {
-            (particleSystem as THREE.Points<THREE.BufferGeometry, THREE.PointsMaterial>).material.color.set(resolvedTheme === 'dark' ? colors.dark : colors.light);
+            particleSystem.material.color.set(resolvedTheme === 'dark' ? colors.dark : colors.light);
         }
     }
   }, [resolvedTheme, colors]);

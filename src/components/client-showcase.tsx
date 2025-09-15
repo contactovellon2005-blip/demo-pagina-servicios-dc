@@ -1,5 +1,6 @@
 "use client";
 
+import React from "react";
 import Autoplay from "embla-carousel-autoplay"
 import { Card, CardContent } from "@/components/ui/card"
 import {
@@ -9,7 +10,6 @@ import {
 } from "@/components/ui/carousel"
 import { clients } from "@/lib/placeholder-data";
 import { Building } from "lucide-react";
-import React from "react";
 
 export function ClientShowcase() {
     const plugin = React.useRef(

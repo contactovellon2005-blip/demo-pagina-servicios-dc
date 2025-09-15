@@ -59,18 +59,18 @@ export function Header() {
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
-                  <Link href="/" legacyBehavior passHref>
-                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                  <NavigationMenuLink asChild>
+                    <Link href="/" className={navigationMenuTriggerStyle()}>
                       Inicio
-                    </NavigationMenuLink>
-                  </Link>
+                    </Link>
+                  </NavigationMenuLink>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
-                  <Link href="/about" legacyBehavior passHref>
-                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                  <NavigationMenuLink asChild>
+                    <Link href="/about" className={navigationMenuTriggerStyle()}>
                       Nosotros
-                    </NavigationMenuLink>
-                  </Link>
+                    </Link>
+                  </NavigationMenuLink>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
                   <NavigationMenuTrigger>Unidades de negocio</NavigationMenuTrigger>
@@ -78,36 +78,39 @@ export function Header() {
                     <ul className="grid w-[400px] gap-3 p-4 md:w-[500px]">
                       {services.map((service) => (
                         <li key={service.title}>
-                           <Link href={`/services/${service.slug}`} legacyBehavior passHref>
-                             <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                              {service.title}
-                            </NavigationMenuLink>
-                          </Link>
+                          <NavigationMenuLink asChild>
+                            <Link
+                              href={`/services/${service.slug}`}
+                              className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                            >
+                              <div className="text-sm font-medium leading-none">{service.title}</div>
+                            </Link>
+                          </NavigationMenuLink>
                         </li>
                       ))}
                     </ul>
                   </NavigationMenuContent>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
-                  <Link href="/blog" legacyBehavior passHref>
-                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                  <NavigationMenuLink asChild>
+                    <Link href="/blog" className={navigationMenuTriggerStyle()}>
                       Blog
-                    </NavigationMenuLink>
-                  </Link>
+                    </Link>
+                  </NavigationMenuLink>
                 </NavigationMenuItem>
                  <NavigationMenuItem>
-                  <Link href="/#clients" legacyBehavior passHref>
-                    <NavigationMenuLink className={navigationMenu_triggerStyle()}>
+                   <NavigationMenuLink asChild>
+                    <Link href="/#clients" className={navigationMenuTriggerStyle()}>
                       Clientes
-                    </NavigationMenuLink>
-                  </Link>
+                    </Link>
+                  </NavigationMenuLink>
                 </NavigationMenuItem>
                 <NavigationMenuItem>
-                  <Link href="/contact" legacyBehavior passHref>
-                    <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                  <NavigationMenuLink asChild>
+                    <Link href="/contact" className={navigationMenuTriggerStyle()}>
                       Contacto
-                    </NavigationMenuLink>
-                  </Link>
+                    </Link>
+                  </NavigationMenuLink>
                 </NavigationMenuItem>
               </NavigationMenuList>
             </NavigationMenu>
@@ -162,5 +165,3 @@ export function Header() {
     </header>
   );
 }
-
-const navigationMenu_triggerStyle = navigationMenuTriggerStyle;
